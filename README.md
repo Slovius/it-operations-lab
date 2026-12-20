@@ -10,6 +10,18 @@ One reusable intake and review pattern: **inspect the record â†’ apply policy â†
 
 All results measure this session only. Sample size is two per process; same-record repeats bias later runs. For a pilot, use larger, comparable samples, counterbalance the order, review error severity, and include model, rollout, maintenance, and rework costs before claiming savings.
 
+## New Era AI Transformation: 5-Pillar Strategy
+
+A practical framework by **Tan Kian Boon (Sky Tan)** for Singapore businesses adopting AI in everyday operations.
+
+1. **Find the bottleneck.** Pick one recurring task where delays, errors, or repeat work cost the business money. Measure the starting point.
+2. **Get the data ready.** Standardise the information the workflow needs, set access rules, and decide what must stay out of the AI tool.
+3. **Redesign the workflow.** Let AI extract or summarise; let rules catch exceptions; keep a person accountable for decisions and approvals.
+4. **Equip the team.** Give staff a simple playbook, an escalation path, and practice on realistic examples before changing live work.
+5. **Measure, then scale.** Compare time, output, errors, and full cost against the baseline. Expand only when the gains hold without lowering quality.
+
+**What an employer gets:** Someone who can turn a business bottleneck into a controlled pilot, bring IT and operations together, train the people doing the work, and show the numbers before asking for a wider rollout. Workflow Lab demonstrates the technique; it does not claim production savings.
+
 ## Optional: live model on your computer
 
 With an existing local Ollama installation and an installed local model, run:
