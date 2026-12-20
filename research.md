@@ -19,6 +19,14 @@ Research for Tan Kian Boon (Sky Tan) · 20 December 2026
 
 Source: [IMDA 2026 report, Figure 11](https://static1.squarespace.com/static/5530dddfe4b0679504639dc1/t/6ae36343db79c10b584e231a/1793286979049/Singapore%2Bdigital%2Beconomy%2Breport%2B2026.pdf#page=14). These sectors have plausible use cases and lower adoption than Singapore's 23.5% all-enterprise rate. Lower adoption is not inherently a problem; task suitability and economics should decide. No company is classified as currently behind without direct evidence from that company.
 
+## Named, company-disclosed gaps to qualify
+
+- **Riverstone Holdings:** At its April 20, 2026 AGM, the chair said the group did not use AI for product development or testing at that time. It had automated some processes, but customised packing still relied considerably on people. This is direct evidence of a dated, specific gap, not company-wide non-adoption. A discovery conversation should start with whether QA records are available and repeatable, not with a pitch to automate bespoke packing. [SGX-filed AGM minutes, question 4](https://links.sgx.com/FileOpen/RHL%20-%20Minutes%20of%20AGM%20held%20on%2020.04.2026.ashx?App=Announcement&FileID=889613#page=8).
+- **AAL:** In its April 23, 2026 shareholder responses, the company said deploying AI or VR directly in its programmes was not a specific focus at that stage; it was investing in broader digital capability. That is a stated priority decision for those programmes, not evidence of a skills shortage. Qualify client-service and internal workflow pain separately. [SGX-filed shareholder responses, question 4](https://links.sgx.com/FileOpen/20260423%20-%20AAL_Responses%20to%20Shareholders%20Queries.ashx?App=Announcement&FileID=885242#page=4).
+- **Contrast: SIA Engineering Company** disclosed that its electronic task-card workflow with GenAI was piloted on a freighter fleet and then adopted on SIA’s Boeing 777 fleet in FY2025/26 after regulatory approval. The lesson is staged change around a specific workflow, not general-purpose AI replacing maintenance judgement. [Company sustainability report, p.24](https://links.sgx.com/FileOpen/SIAEC%20Sustainability%20Report%202025-26.ashx?App=Announcement&FileID=894001#page=25).
+
+These disclosures are limited to their dates and scopes. Confirm the present baseline and business case directly before treating any company as a prospect. No outreach was made.
+
 ## Named precedents and their limits
 
 - **Nanyang Inc:** fragmented systems and manual coordination were reported before transformation. IMDA's case reported an 82% reduction in website enquiry handling time in its chatbot pilot, then 67% less order-processing time after the wider platform. [IMDA case study](https://www.imda.gov.sg/-/media/imda/files/news-and-events/media-room/media-releases/2025/10/fs-sgde-report-2025.pdf#page=2).
