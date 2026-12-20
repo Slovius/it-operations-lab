@@ -26,6 +26,12 @@ A practical framework by **Tan Kian Boon (Sky Tan)** for Singapore businesses ad
 
 The animated workflow uses a pinned [Three.js](https://threejs.org/) module. It honours reduced-motion settings and falls back to an inline illustration if WebGL or the module is unavailable. The timed trials work in either case.
 
+## Evaluating a company pilot
+
+The demo includes a live session dashboard, an item-by-item human review queue, a comparison of manual and assisted trial results, and a downloadable session decision log. The public version replays AI suggestions. The local runner can request live suggestions from an installed model; neither mode has authority to make a business decision.
+
+For a company pilot: nominate one process owner, map a read-only export, remove unnecessary personal data, and run in shadow mode before changing the workflow. Establish quality and cost thresholds, record reviewer overrides, retain a manual fallback, and evaluate total deployment and support costs. The prototype does not configure company integrations, authentication, role separation, or persistent audit storage.
+
 ## Optional: live model on your computer
 
 With an existing local Ollama installation and an installed local model, run:
