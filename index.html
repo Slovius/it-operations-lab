@@ -1,46 +1,77 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IT Operations Portfolio Lab</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow Lab | Digital Transformation Portfolio</title>
 <style>
-:root{color-scheme:light;--ink:#132237;--muted:#47596b;--teal:#006359;--bg:#f2f6f7;--line:#d0dce0}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}main{max-width:1040px;margin:auto;padding:clamp(16px,4vw,48px)}header{background:#112637;color:white;border-radius:20px;padding:clamp(20px,4vw,42px)}h1{font-size:clamp(26px,5vw,46px);line-height:1.12;margin:.2em 0}h2{margin:0}p{margin:.6rem 0}.eyebrow{color:#9ceadc;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}button{font:inherit;font-weight:650;cursor:pointer;border:1px solid var(--teal);background:white;color:var(--teal);border-radius:8px;padding:8px 12px}button[aria-pressed=true],button:hover:not(:disabled){background:var(--teal);color:white}button:focus-visible{outline:3px solid #a44000;outline-offset:3px}button:disabled{cursor:default;opacity:.65}section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,28px);margin-bottom:14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:16px}article{border:1px solid var(--line);border-radius:10px;padding:14px}h3{margin:0}.status{font-weight:bold;color:var(--teal)}.muted{color:var(--muted)}#notice{min-height:1.5em;margin-top:.75rem}footer{color:var(--muted);font-size:.9rem}ol{padding-left:1.5rem}
+:root{font:16px/1.5 system-ui,sans-serif;color:#142639;background:#edf2f5}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,48px)}header{background:#132a3e;color:#fff;border-radius:20px;padding:clamp(22px,4vw,44px)}h1{font-size:clamp(28px,6vw,52px);line-height:1.12;margin:.15em 0}h2,h3{margin:0}p{margin:.55em 0}.eyebrow{color:#91e5cb;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}section{background:#fff;border:1px solid #ccdae1;padding:clamp(14px,3vw,26px);margin:14px 0;border-radius:12px}.muted{color:#485e71}.grid,.actions{display:flex;gap:10px;flex-wrap:wrap}.grid>*{flex:1 1 230px}button,select,input{font:inherit;border:1px solid #36655d;border-radius:7px;padding:8px 11px;background:#fff;color:#123a33}button{cursor:pointer;font-weight:650}button:hover:not(:disabled),button.primary{background:#00675a;color:white}button:disabled{opacity:.6;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #a74912;outline-offset:2px}label{display:block;margin:.4em 0;font-weight:600}select,input{width:100%}blockquote{margin:12px 0;padding:12px 14px;background:#eef7f4;border-left:4px solid #00675a}article{padding:12px 0;border-bottom:1px solid #d8e2e7}#suggestion{color:#00574d;font-weight:600}.pill{font-size:.85rem;border-radius:4px;background:#e9f2f6;padding:2px 6px}footer{color:#485e71}
 </style></head><body><main>
-<header><span class="eyebrow">Independent portfolio demo</span><h1>IT Operations Lab</h1><p>Run three everyday IT workflows with fictional records. No sign-in or live systems.</p></header>
-<nav aria-label="Scenarios"><button data-view="infra" aria-pressed="true">Infrastructure</button><button data-view="erp" aria-pressed="false">Purchase controls</button><button data-view="support" aria-pressed="false">Service delivery</button></nav>
-<section aria-labelledby="heading"><h2 id="heading"></h2><p class="muted" id="intro"></p><div class="cards" id="cards"></div><p id="notice" role="status"></p></section>
-<section aria-labelledby="log-heading"><h2 id="log-heading">Decision log</h2><p class="muted" id="empty">Run an action to see its result here.</p><ol id="log"></ol><button id="reset">Reset demo</button></section>
-<footer>Simulated workflows only. No employee, vendor or production data. The demo does not connect to Business Central or any other service.</footer>
+<header><span class="eyebrow">Digital transformation portfolio</span><h1>Workflow Lab</h1><p>One intake and review workflow across finance, IT, and customer operations. Compare manual handling against AI-assisted review without giving the model authority to approve anything.</p></header>
+<section aria-labelledby="setup"><h2 id="setup">1. Set up a trial</h2><p class="muted">All records are fictional. The public demo replays sample suggestions generated with ChatGPT; no live inference runs on GitHub Pages. Local mode is available from the repository.</p>
+<div class="grid"><div><label for="lane">Process</label><select id="lane"><option value="invoices">Supplier invoices</option><option value="it">IT support</option><option value="service">Service requests</option></select></div>
+<div><label for="rate">Illustrative labour cost (S$/hour)</label><input id="rate" type="number" min="0" max="10000" step="0.01" value="35"></div><div><label for="extra">Assisted tools cost (S$/record)</label><input id="extra" type="number" min="0" max="10000" step="0.01" value="0"></div></div>
+<div class="actions"><button class="primary" id="manual">Start manual trial</button><button id="assisted">Start AI replay trial</button><button id="local" hidden>Start local AI trial</button></div></section>
+<section aria-labelledby="work"><h2 id="work">2. Review the records</h2><p id="progress" role="status">Start a trial to begin.</p><div id="record" hidden><blockquote id="source"></blockquote><p id="policy" class="muted"></p><p id="suggestion" role="status"></p><div id="choices" class="actions"></div></div><button id="abandon" hidden>Discard run</button></section>
+<section aria-labelledby="results"><h2 id="results">3. Compare cost, throughput, and quality</h2><p class="muted">Timing includes reading and review (and live inference, if selected). Throughput per hour is extrapolated from this tiny trial; costs include only the inputs above, not deployment, maintenance, or rework. Repeating the same records gives a learning advantage to the second run. Treat results as demonstration data, not a business case.</p><div id="report">No completed trials yet.</div></section>
+<footer>Source and setup: <a href="https://github.com/Slovius/it-operations-lab">GitHub repository</a>. Nothing is posted to an ERP or ticketing system.</footer>
 </main><script>
 'use strict';
-const initial={
- infra:[{id:'APP-01',title:'APP-01 · Identity service',detail:'Backup completed. Restore already verified.',state:'Restore verified',done:true},{id:'APP-02',title:'APP-02 · Finance app',detail:'Backup completed. A restore check is still pending.',state:'Restore check due'}],
- erp:[{id:'INV-201',title:'INV-201 · Licences',po:82500,invoice:82500,state:'Awaiting match'},{id:'INV-202',title:'INV-202 · Equipment',po:130000,invoice:141500,state:'Awaiting match'}],
- support:[{id:'RQ-301',title:'RQ-301 · Shared Wi-Fi outage',detail:'Multiple teams affected. No workaround.',impact:'broad',workaround:false,state:'Untriaged'},{id:'RQ-302',title:'RQ-302 · New starter setup',detail:'One user affected. A loaner is available.',impact:'single',workaround:true,state:'Untriaged'}]
-};
-const scenarios={infra:['Recovery readiness','A successful backup is not proof of recovery. Record a simulated restore result before treating the asset as ready.','Record simulated restore pass'],erp:['Purchase invoice matching','Compare each invoice with its corresponding purchase order. If totals differ, hold the invoice for review.','Check match'],support:['Service request triage','Classify each request based on affected users and workaround availability.','Assign priority']};
-const money=n=>new Intl.NumberFormat('en-SG',{style:'currency',currency:'SGD'}).format(n/100);
-function outcome(view,r){
- if(view==='infra')return ['Restore verified','Simulated restore pass recorded.'];
- if(view==='erp'){const delta=r.invoice-r.po;return delta===0?['Matched','Invoice total equals purchase order total.']:['On hold','Invoice differs from purchase order by '+money(Math.abs(delta))+'; refer to finance.'];}
- return r.impact==='broad'&&!r.workaround?['P1 · Major incident','Escalate shared outage to the duty owner.']:['P3 · Routine request','Queue fulfilment; workaround available.'];
+const dataset={"invoices":{"label":"Supplier invoices","choices":["Ready for review","Hold: total mismatch"],"rows":[{"raw":"Northwind Office Supply | Invoice IN-24 | PO 672 | Invoice total S$825.00. Procurement register: PO 672 approved for S$825.00.","expected":0,"replay":"Invoice IN-24 references PO 672. Both totals are S$825.00; route for human approval."},{"raw":"Harbour Demo Equipment | Invoice IN-25 | PO 674 | Invoice total S$1,415.00. Procurement register: PO 674 approved for S$1,300.00.","expected":1,"replay":"Invoice IN-25 exceeds the approved S$1,300.00 by S$115.00. Hold and ask finance to reconcile."}]},"it":{"label":"IT support","choices":["Routine queue","Urgent incident"],"rows":[{"raw":"Ticket IT-31, Finance: new employee needs a laptop next week. Loaner available; no one is blocked.","expected":0,"replay":"Single planned request with a workaround. Keep it in normal fulfilment."},{"raw":"Ticket IT-32, Service desk: three teams cannot access customer orders. The outage is active and there is no workaround.","expected":1,"replay":"Three teams are blocked and no workaround exists. Route to the incident owner as urgent."}]},"service":{"label":"Service requests","choices":["Standard response","Escalate today"],"rows":[{"raw":"Request SR-11: one customer asks for a copy of a closed order confirmation. No approaching deadline.","expected":0,"replay":"Single routine document request with no deadline. Follow the normal response queue."},{"raw":"Request SR-12: repeated delivery failure for a customer with an installation scheduled today; no alternative delivery has been confirmed.","expected":1,"replay":"A repeat failure threatens a same-day installation. Escalate to an owner who can arrange an alternative."}]}};
+const rules={invoices:'Hold if the invoice total differs from the approved PO total. Even a match still needs approval.',it:'Urgent means several users or teams cannot work and have no workaround.',service:'Escalate a repeated issue that threatens a same-day commitment.'};
+const e=id=>document.getElementById(id),runs={};let active=null;
+function currency(n){return new Intl.NumberFormat('en-SG',{style:'currency',currency:'SGD'}).format(n)}
+function put(parent,tag,msg){const n=document.createElement(tag);n.textContent=msg;parent.append(n);return n}
+const localHost=location.hostname==='127.0.0.1';
+e('local').hidden=!localHost;
+function lock(value){for(const id of ['manual','assisted','local','lane','rate','extra'])e(id).disabled=value;e('abandon').hidden=!value}
+function begin(mode){
+ if(active||!e('rate').reportValidity()||!e('extra').reportValidity())return;
+ active={mode,key:e('lane').value,rate:+e('rate').value,extra:+e('extra').value,i:0,start:performance.now(),decisions:[]};
+ lock(true);show();
 }
-const get=id=>document.getElementById(id);
-let state=structuredClone(initial),view='infra';
-function item(tag,value,cls){const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;return el;}
-function render(focusId){
- const [title,intro,label]=scenarios[view];get('heading').textContent=title;get('intro').textContent=intro;get('cards').replaceChildren();
- for(const r of state[view]){
-   let card=document.createElement('article'),button=item('button',r.done?'Check complete':label);
-   button.disabled=!!r.done;button.type='button';
-   const heading=item('h3',r.title);heading.tabIndex=-1;heading.id=r.id;
-   card.append(heading,item('p',r.detail||'Purchase order '+money(r.po)+' · Invoice '+money(r.invoice)),item('p',r.state,'status'),button);
-   button.addEventListener('click',()=>{
-     if(r.done)return;
-     const [next,reason]=outcome(view,r);r.state=next;r.done=true;
-     get('log').prepend(item('li',r.id+' · '+next+'. '+reason));get('empty').hidden=true;
-     render(r.id);get('notice').textContent=reason;
-   });get('cards').append(card);
+function score(r,ms){
+ const count=r.decisions.length,seconds=Math.max(ms/1000,.001),errors=r.decisions.filter(x=>x.choice!==x.expected).length;
+ return {count,seconds,errors,missed:r.decisions.filter(x=>x.expected===1&&x.choice===0).length,cost:seconds/3600*r.rate+(r.mode==='manual'?0:r.extra*count)};
+}
+function update(){
+ const group=runs[e('lane').value];e('report').replaceChildren();
+ if(!group){put(e('report'),'p','No completed trials for this process yet.');return}
+ for(const [mode,r] of Object.entries(group)){
+ const section=put(e('report'),'article','');const s=r.metrics;
+ put(section,'h3',mode==='manual'?'Manual review':mode==='local'?'Local AI assistance':'AI replay assistance');
+ put(section,'p',s.count+' records · '+s.seconds.toFixed(1)+' seconds · '+(s.count*3600/s.seconds).toFixed(0)+'/hour extrapolated · '+s.errors+' routing errors · '+s.missed+' missed exceptions · '+currency(s.cost/s.count)+' per record at '+currency(r.rate)+'/hour');
+ const list=put(section,'ul','');for(const d of r.decisions)put(list,'li',d.label+' → '+d.name+(d.choice===d.expected?' (correct)':' (expected '+d.correct+')'));
  }
- if(focusId)get(focusId).focus();
 }
-for(const b of document.querySelectorAll('nav button'))b.addEventListener('click',()=>{view=b.dataset.view;for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',String(x===b));get('notice').textContent='';render();});
-get('reset').addEventListener('click',()=>{state=structuredClone(initial);get('log').replaceChildren();get('empty').hidden=false;render();get('notice').textContent='Sample records reset.';});render();
+async function show(){
+ const r=active,set=dataset[r.key],row=set.rows[r.i],index=r.i;
+ e('record').hidden=false;e('source').textContent=row.raw;e('policy').textContent=rules[r.key];
+ e('progress').textContent=set.label+' · record '+(index+1)+' of '+set.rows.length;
+ e('suggestion').textContent=r.mode==='assisted'?'AI replay suggestion: '+row.replay:'';
+ e('choices').replaceChildren();
+ for(const [i,label] of set.choices.entries()){
+  const button=put(e('choices'),'button',label);button.disabled=r.mode==='local';
+  button.addEventListener('click',()=>{
+    if(active!==r||r.i!==index)return;
+    r.decisions.push({label:'Record '+(index+1),choice:i,expected:row.expected,name:label,correct:set.choices[row.expected]});
+    r.i++;if(r.i===set.rows.length){
+      r.metrics=score(r,performance.now()-r.start);
+      (runs[r.key]??={})[r.mode]=r;active=null;lock(false);
+      e('record').hidden=true;e('progress').textContent='Trial complete. Review the measured results below.';update();
+    }else show();
+  });
+ }
+ if(r.mode==='local'){
+  e('suggestion').textContent='Waiting for the local model…';
+  let message;
+  try{
+   const res=await fetch('/api/suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lane:r.key,index}),signal:AbortSignal.timeout(25000)});
+   if(!res.ok)throw new Error('unavailable');
+   const data=await res.json();message='Local AI suggestion: '+data.note;
+  }catch{
+   if(active===r){active=null;lock(false);e('record').hidden=true;e('progress').textContent='Local inference unavailable. No timing was recorded. Check Ollama or try the replay.';}return;
+  }
+  if(active!==r||r.i!==index)return;e('suggestion').textContent=message;
+  for(const b of e('choices').children)b.disabled=false;
+ }
+}
+e('manual').onclick=()=>begin('manual');e('assisted').onclick=()=>begin('assisted');e('local').onclick=()=>begin('local');
+e('lane').onchange=update;e('abandon').onclick=()=>{active=null;lock(false);e('record').hidden=true;e('progress').textContent='Trial discarded.'};
 </script></body></html>
