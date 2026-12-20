@@ -8,11 +8,7 @@ import re
 
 PAGE = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
 DATA = json.loads(re.search(r"^const dataset=(.+);$", PAGE, re.M).group(1))
-RULES = {
-    "invoices": "Hold if invoice total differs from the approved PO total.",
-    "it": "Urgent if several users cannot work and have no workaround.",
-    "service": "Escalate a repeated issue that threatens a same-day commitment.",
-}
+RULES = json.loads(re.search(r"^const rules=(.+);$", PAGE, re.M).group(1))
 
 def suggest(model, lane, index):
     if lane not in DATA or type(index) is not int or not 0 <= index < len(DATA[lane]["rows"]):
