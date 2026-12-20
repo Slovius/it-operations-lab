@@ -1,13 +1,25 @@
-# IT Operations Portfolio Lab
+# Workflow Lab
 
-An interactive, synthetic-data prototype for three common IT workflows: endpoint and recovery triage, purchase invoice controls, and service requests. Open `index.html` in any modern browser. No install, credentials, external dependencies or network access needed.
+[Open the public demo](https://slovius.github.io/it-operations-lab/) · [Open the source](index.html)
 
-| Scenario | Try this | Expected outcome |
-| --- | --- | --- |
-| Infrastructure | Record a restore check for APP-02, then try again | The asset becomes verified and the action appears once in the decision log |
-| Business applications | Match INV-201 and INV-202 | The exact match clears; the mismatched invoice remains on hold, with the variance shown |
-| Service delivery | Triage RQ-301 and RQ-302 | Priorities are assigned from impact rules and recorded in the log |
+One reusable intake and review pattern: **inspect the record → apply policy → suggest a route → human decides → measure the result**. Switch between supplier invoices, IT support, and customer requests without rebuilding the app.
 
-Reset restores the original sample set. The decision log is for the current browser session only and is not a tamper-proof audit trail.
+1. Pick a process and run its two-record **manual** trial.
+2. Run its **AI replay** trial. The public preview uses stored ChatGPT suggestions generated from the fictional fixtures; it does not claim live inference. Check the suggestion against the source and select the route yourself.
+3. Compare elapsed time, throughput extrapolation, routing errors, missed exceptions, and estimated handling cost. Cost per record = (elapsed hours × entered labour rate ÷ record count) + entered per-record tool cost for assisted review.
 
-All organisations, records, and amounts are fictional. This independent portfolio prototype is not connected to any employer, Microsoft Dynamics 365 Business Central, or production network. It demonstrates workflow design and controls, not a production deployment or an official integration.
+All results measure this session only. Sample size is two per process; same-record repeats bias later runs. For a pilot, use larger, comparable samples, counterbalance the order, review error severity, and include model, rollout, maintenance, and rework costs before claiming savings.
+
+## Optional: live model on your computer
+
+With an existing local Ollama installation and an installed local model, run:
+
+```bash
+python demo_server.py --model YOUR_INSTALLED_MODEL
+```
+
+Open `http://127.0.0.1:8765`, choose **Start local AI trial**, and review the text the model generates. Model wait time counts toward the trial. With no compatible model running, the trial fails visibly and does not count. The runner binds to loopback and sends only bundled synthetic fixtures to the [Ollama Generate API](https://docs.ollama.com/api/generate). It neither installs models nor sends files or credentials.
+
+## Design boundaries
+
+No ERP or ticketing integration, no production data, no automated approvals, and no invented client results. The human decision is scored against a known fixture outcome, not against the model's opinion. The decision log stays in the browser tab. The previous recovery and restore scenario is retained as [Recovery Lab](recovery.html).
