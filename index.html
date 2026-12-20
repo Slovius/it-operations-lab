@@ -11,28 +11,92 @@ button,select,input{font:inherit;border:1px solid #485a79;border-radius:8px;padd
 blockquote{margin:12px 0;padding:13px 15px;background:#102839;border-left:4px solid #78f2d3;border-radius:0 8px 8px 0}article{padding:12px 0;border-bottom:1px solid var(--line)}#suggestion{color:#9affdc;font-weight:600}.pill{display:inline-block;margin-bottom:8px;font-size:.73rem;font-weight:750;letter-spacing:.05em;border-radius:6px;background:#203353;color:#ccdcff;padding:3px 8px}footer{color:var(--muted);font-size:.9rem}.pillar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;list-style:none;padding:0;counter-reset:pillars}.pillar-grid li{counter-increment:pillars;background:#142039;border:1px solid #2a3b59;border-radius:12px;padding:14px;color:#c0cde3}.pillar-grid li::before{content:"0" counter(pillars);display:block;color:var(--accent);font-variant-numeric:tabular-nums;font-size:.78rem;font-weight:750;margin-bottom:6px}.pillar-grid li strong{display:block;color:#f1f5ff;margin-bottom:4px}
 @media(max-width:770px){.hero{grid-template-columns:minmax(0,1fr);gap:20px;min-height:0}.hero-copy{max-width:52ch}.viewport{height:clamp(165px,46vw,270px)}.topbar nav{gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body><main>
-<div class="topbar"><a class="brand" href="./"><span>◈</span> WORKFLOW LAB</a><nav aria-label="Page"><a href="#trial">Try it</a><a href="#framework">5 pillars</a></nav></div>
-<header class="hero"><div><p class="eyebrow">Tan Kian Boon (Sky Tan) · Digital Transformation Portfolio</p><h1>From request<br>to decision.</h1><p class="hero-copy">Try the same workflow with and without AI assistance. Compare speed, cost and errors while people stay in charge of approvals.</p><a class="cta" href="#trial">Try the workflow ↓</a><p class="byline">Finance · IT support · Customer operations</p></div>
+
+:root{--accent:#79f0ca;--ink:#f0f6ff;--muted:#a5b7cf;--edge:#25344d;--bg:#09111f;--surface:#0f1a2b}
+body{background:radial-gradient(ellipse at 76% -3%,#1b2f43 0,transparent 42rem),var(--bg)}
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1640px;margin:auto;align-items:start}
+.rail{position:sticky;top:0;min-height:100dvh;padding:25px 16px 18px;border-right:1px solid var(--edge);background:#0b1423;display:flex;flex-direction:column;gap:22px}
+.rail-mark{display:flex;align-items:center;gap:10px;color:#f3fcff;text-decoration:none;font-weight:800}
+.logo{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:linear-gradient(140deg,#a1ffe4,#4cbaaa);color:#07231b;font-weight:950}
+.rail small,.kicker{display:block;color:#9caec9;font-weight:750;font-size:.71rem;letter-spacing:.11em;text-transform:uppercase}
+.rail nav{display:grid;gap:6px}.rail nav a{text-decoration:none;color:#bbcbe2;padding:9px;border-radius:8px}.rail nav a:hover,.rail nav a:focus-visible{background:#1b3045;color:white}.rail-meta{margin-top:auto;background:#101d30;border:1px solid var(--edge);padding:11px;border-radius:10px;color:#b2c4dc;font-size:.82rem}
+main{max-width:none;width:100%;padding:clamp(15px,3vw,44px);min-width:0}
+.mast{border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;margin-bottom:20px}
+.breadcrumb{color:#acc0d9;font-size:.85rem}.badge{font-size:.72rem;line-height:1.2;font-weight:750;display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #3f5576;border-radius:999px;color:#d2e0f5;white-space:nowrap}.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero{min-height:0;border-radius:20px;padding:clamp(20px,3.7vw,44px);background:linear-gradient(115deg,#122439,#101d32 55%,#17233b);gap:24px;box-shadow:0 18px 55px #03081766}
+.hero h1{font-size:clamp(33px,4.8vw,65px);max-width:12ch}.hero-copy{max-width:40ch}.hero .cta{margin-top:12px}.hero .subtle{color:#bbcae0;font-size:.85rem;margin-left:9px}.visual{background:radial-gradient(ellipse at center,#263a55,#0c1627 75%)}.viewport{height:clamp(175px,22vw,290px)}
+.statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 23px}
+.statcard{border:1px solid var(--edge);border-radius:13px;background:#101c2e;padding:13px 14px;min-width:0}.statcard small{color:#afc2db;display:block}.statcard output{font-size:clamp(1.15rem,2.2vw,1.7rem);font-weight:800;color:var(--accent);letter-spacing:-.03em}.statcard p{color:#a5b7d1;margin:0;font-size:.75rem}
+main>section{border-radius:14px;background:var(--surface);margin:15px 0;padding:clamp(15px,2.5vw,27px)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.section-head .kicker{margin-bottom:4px}
+.work-meta{font-size:.83rem;color:#d1e0f5;display:flex;flex-wrap:wrap;gap:8px}.work-meta span{border:1px solid #3c526e;border-radius:6px;padding:3px 8px}
+#work{scroll-margin-top:18px}.queue-status{border-left:2px solid #76c7ff;background:#102437;padding:10px 13px;border-radius:0 8px 8px 0}.review-fields{display:flex;gap:12px;flex-wrap:wrap}.review-fields>div{min-width:min(100%,222px);flex:1}
+.audit-list{list-style:none;padding:0;margin:10px 0;max-height:290px;overflow:auto}.audit-list li{border-bottom:1px solid var(--edge);padding:8px 0;color:#c0cee0;display:flex;gap:12px;align-items:baseline}.audit-list time{color:#93abc8;font-variant-numeric:tabular-nums;font-size:.8rem}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:12px}.compare-card{background:#121f34;border:1px solid #2d405b;border-radius:10px;padding:13px;color:#cfdef2}.compare-card strong{font-size:1.65rem;color:#8becd2;display:block}
+.pilot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:11px;margin-top:13px}.pilot-grid article{margin:0;border:1px solid #2c3e59;border-radius:10px;padding:13px;background:#101e35}.pilot-grid p{margin:.4em 0 0;color:#b3c6df}
+@media(max-width:1050px){.shell{grid-template-columns:163px minmax(0,1fr)}.rail{padding-inline:12px}.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.shell{display:block}.rail{position:static;min-height:0;padding:12px 15px;border-right:0;border-bottom:1px solid var(--edge);gap:9px}.rail nav{display:flex;flex-wrap:wrap;gap:2px}.rail nav a{padding:5px 7px;font-size:.8rem}.rail-meta,.rail small{display:none}.hero{grid-template-columns:1fr}.mast{margin-bottom:12px}.hero h1{max-width:16ch}.viewport{height:clamp(170px,46vw,265px)}}
+@media(max-width:360px){.statcard{padding:10px}.hero{padding:14px}.badge{white-space:normal}.hero .subtle{display:inline-block;margin:7px 0 0}}
+</style></head><body><div class="shell"><aside class="rail" aria-label="Workspace navigation"><a href="#overview" class="rail-mark"><span class="logo">◈</span> Workflow Lab</a><small>Pilot workspace</small><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#trial">Review queue</a><a href="#benchmark">Impact report</a><a href="#audit">Decision log</a><a href="#pilot">Rollout plan</a><a href="#framework">5-pillar strategy</a></nav><div class="rail-meta"><strong>Portfolio sandbox</strong><br>Fictional records only<br>No live company connections</div></aside>
+<main id="overview"><div class="mast"><span class="breadcrumb">Operations / AI adoption pilot</span><span class="badge">Demo environment</span></div><header class="hero"><div><p class="eyebrow">AI OPERATIONS CONTROL ROOM</p><h1>AI suggests.<br>People decide.</h1><p class="hero-copy">One workspace to triage requests, review AI recommendations, and measure whether the workflow actually improves.</p><a class="cta" href="#trial">Launch a trial ↓</a><a class="subtle" href="#pilot">See the rollout plan</a><p class="byline">Designed by Tan Kian Boon (Sky Tan)</p></div>
 <div class="visual" aria-label="Workflow stages: intake, policy and AI suggestion, human decision">
 <div class="vlabel">CONTROLLED AI WORKFLOW</div>
 <div class="viewport" id="flow-viewport" aria-hidden="true">
 <svg viewBox="0 0 520 280" focusable="false"><defs><linearGradient id="flowBg" x2="0" y2="1"><stop stop-color="#6d7cff" stop-opacity=".18"/><stop offset="1" stop-color="#101a34" stop-opacity=".25"/></linearGradient></defs>
 <path d="M25 174 258 56 496 174 258 270Z" fill="url(#flowBg)" stroke="#344369"/><path d="M102 164H418" stroke="#81f2d9" stroke-width="3" stroke-dasharray="6 7"/><g fill="#173253" stroke-width="3"><path d="M52 142 102 117 152 142 152 177 102 202 52 177Z" stroke="#82a7ff"/><path d="M209 142 260 117 311 142 311 177 260 202 209 177Z" stroke="#8efbe1"/><path d="M367 142 418 117 469 142 469 177 418 202 367 177Z" stroke="#d2a6ff"/></g><g fill="none" stroke-width="4"><path d="M88 152h28m-28 11h28m-28 11h18" stroke="#82a7ff"/><ellipse cx="260" cy="157" rx="29" ry="13" transform="rotate(-36 260 157)" stroke="#8efbe1"/><path d="M401 159l12 13 23-26" stroke="#d2a6ff"/></g></svg>
 <canvas id="flow-canvas"></canvas></div>
-<div class="stages"><span data-step="intake">01 · Intake</span><span data-step="policy">02 · Policy + AI</span><span data-step="human">03 · Human review</span></div></div></header>
-<section id="trial" aria-labelledby="setup"><h2 id="setup">1. Set up a trial</h2><p class="muted">All records are fictional. The public demo replays sample suggestions generated with ChatGPT; no live inference runs on GitHub Pages. Local mode is available from the repository.</p>
+<div class="stages"><span data-step="intake">01 · Intake</span><span data-step="policy">02 · Policy + AI</span><span data-step="human">03 · Human review</span></div></div></header><div class="statgrid" aria-label="This session’s metrics">
+<div class="statcard"><small>Records reviewed</small><output id="m-reviewed">0</output><p>This workstream and session</p></div>
+<div class="statcard"><small>Completed trials</small><output id="m-trials">0</output><p>Includes manual and assisted runs</p></div>
+<div class="statcard"><small>Missed exceptions</small><output id="m-errors">—</output><p>Across completed trials only</p></div>
+<div class="statcard"><small>Seconds per record</small><output id="m-time">—</output><p>Latest completed trial</p></div>
+</div>
+<section id="trial" aria-labelledby="setup"><div class="section-head"><div><span class="kicker">01 / Configure</span><h2 id="setup">Launch a workflow trial</h2></div><span class="badge">Human approval required</span></div><p class="muted">Pick a workstream. Try manual review and AI replay on the same two fictional records. Replay uses stored suggestions from ChatGPT; the optional local runner supports live inference.</p>
 <div class="grid"><div><label for="lane">Process</label><select id="lane"><option value="invoices">Supplier invoices</option><option value="it">IT support</option><option value="service">Service requests</option></select></div>
 <div><label for="rate">Illustrative labour cost (S$/hour)</label><input id="rate" type="number" min="0" max="10000" step="0.01" value="35"></div><div><label for="extra">Assisted tools cost (S$/record)</label><input id="extra" type="number" min="0" max="10000" step="0.01" value="0"></div></div>
 <div class="actions"><button class="primary" id="manual">Start manual trial</button><button id="assisted">Start AI replay trial</button><button id="local" hidden>Start local AI trial</button></div></section>
-<section aria-labelledby="work"><h2 id="work">2. Review the records</h2><p id="progress" role="status">Start a trial to begin.</p><div id="record" hidden><blockquote id="source"></blockquote><p id="policy" class="muted"></p><p id="suggestion" role="status"></p><div id="choices" class="actions"></div></div><button id="abandon" hidden>Discard run</button></section>
-<section aria-labelledby="results"><h2 id="results">3. Compare cost, throughput, and quality</h2><p class="muted">Timing includes reading and review (and live inference, if selected). Throughput per hour is extrapolated from this tiny trial; costs include only the inputs above, not deployment, maintenance, or rework. Repeating the same records gives a learning advantage to the second run. Treat results as demonstration data, not a business case.</p><div id="report">No completed trials yet.</div></section>
-<section id="framework" aria-labelledby="pillars"><span class="pill">Rollout strategy</span><h2 id="pillars">New Era AI Transformation: 5-Pillar Strategy</h2><p>By Tan Kian Boon (Sky Tan). A practical approach for Singapore businesses adopting AI in everyday work.</p><ol class="pillar-grid"><li><strong>Find the bottleneck.</strong> Pick one recurring task where delays, errors, or repeat work cost the business money. Measure the starting point.</li><li><strong>Get the data ready.</strong> Standardise the information the workflow needs, set access rules, and decide what must stay out of the AI tool.</li><li><strong>Redesign the workflow.</strong> Let AI extract or summarise; let rules catch exceptions; keep a person accountable for decisions and approvals.</li><li><strong>Equip the team.</strong> Give staff a simple playbook, an escalation path, and practice on realistic examples before changing live work.</li><li><strong>Measure, then scale.</strong> Compare time, output, errors, and full cost against the baseline. Expand only when the gains hold without lowering quality.</li></ol><p class="muted">Start with one controlled pilot. Give IT and operations shared ownership, and expand only when the results hold.</p></section><footer>Source and setup: <a href="https://github.com/Slovius/it-operations-lab">GitHub repository</a>. Nothing is posted to an ERP or ticketing system.</footer>
-</main><script>
+<section aria-labelledby="work"><div class="section-head"><div><span class="kicker">02 / Review</span><h2 id="work" tabindex="-1">Reviewer workspace</h2></div><div class="work-meta"><span>Reviewer: Demo operator</span><span>No automatic posting</span></div></div><p id="progress" class="queue-status" role="status">No active cases. Start a trial to bring two cases into the queue.</p><div id="record" hidden><blockquote id="source"></blockquote><p id="policy" class="muted"></p><p id="suggestion" role="status"></p><div id="choices" class="actions"></div></div><button id="abandon" hidden>Discard run</button></section>
+<section id="benchmark" aria-labelledby="results"><div class="section-head"><div><span class="kicker">03 / Evaluate</span><h2 id="results" tabindex="-1">Pilot impact report</h2></div><span class="badge">Demo measurements only</span></div><p class="muted">Timing includes reading and review (and live inference, if selected). Throughput per hour is extrapolated from this tiny trial; costs include only the inputs above, not deployment, maintenance, or rework. Repeating the same records gives a learning advantage to the second run. Treat results as demonstration data, not a business case.</p><div id="report">No completed trials yet.</div></section>
+<section id="audit" aria-labelledby="audit-title"><div class="section-head"><div><span class="kicker">Traceability</span><h2 id="audit-title">Decision log</h2></div><span class="badge">Session only · no storage</span></div><p class="muted">See the human decision, the routing rule, and any missed exception. A production deployment would write these events to a retained audit trail.</p><p class="muted" id="audit-empty">Review a record to see its event here.</p><ol class="audit-list" id="audit-events"></ol><button id="export-audit" disabled>Download session CSV</button></section>
+<section id="pilot" aria-labelledby="pilot-title"><div class="section-head"><div><span class="kicker">Implementation blueprint</span><h2 id="pilot-title">Sandbox → controlled company pilot</h2></div><span class="badge">Proposed integration · not connected</span></div><p class="muted">Start with one team and one workflow. Keep the company’s existing system as the source of truth.</p>
+<div class="pilot-grid"><article><h3>01 · Connect</h3><p>Begin with a read-only export from Business Central or a service desk. Map required fields, remove unnecessary personal data, and assign a process owner.</p></article><article><h3>02 · Run in shadow</h3><p>Let an approved model suggest routes in parallel with today’s process. Keep policy checks outside the model, and compare suggestions with reviewers’ decisions.</p></article><article><h3>03 · Approve and expand</h3><p>Agree on quality and cost targets first. Start with a limited reviewer group, record overrides, and retain a manual fallback. Expand only after the pilot meets those targets.</p></article></div></section><section id="framework" aria-labelledby="pillars"><span class="pill">Rollout strategy</span><h2 id="pillars">New Era AI Transformation: 5-Pillar Strategy</h2><p>By Tan Kian Boon (Sky Tan). A practical approach for Singapore businesses adopting AI in everyday work.</p><ol class="pillar-grid"><li><strong>Find the bottleneck.</strong> Pick one recurring task where delays, errors, or repeat work cost the business money. Measure the starting point.</li><li><strong>Get the data ready.</strong> Standardise the information the workflow needs, set access rules, and decide what must stay out of the AI tool.</li><li><strong>Redesign the workflow.</strong> Let AI extract or summarise; let rules catch exceptions; keep a person accountable for decisions and approvals.</li><li><strong>Equip the team.</strong> Give staff a simple playbook, an escalation path, and practice on realistic examples before changing live work.</li><li><strong>Measure, then scale.</strong> Compare time, output, errors, and full cost against the baseline. Expand only when the gains hold without lowering quality.</li></ol><p class="muted">Start with one controlled pilot. Give IT and operations shared ownership, and expand only when the results hold.</p></section><footer>Source and setup: <a href="https://github.com/Slovius/it-operations-lab">GitHub repository</a>. Nothing is posted to an ERP or ticketing system.</footer>
+</main></div><script>
 'use strict';
 const dataset={"invoices":{"label":"Supplier invoices","choices":["Ready for review","Hold: total mismatch"],"rows":[{"raw":"Northwind Office Supply | Invoice IN-24 | PO 672 | Invoice total S$825.00. Procurement register: PO 672 approved for S$825.00.","expected":0,"replay":"Invoice IN-24 references PO 672. Both totals are S$825.00; route for human approval."},{"raw":"Harbour Demo Equipment | Invoice IN-25 | PO 674 | Invoice total S$1,415.00. Procurement register: PO 674 approved for S$1,300.00.","expected":1,"replay":"Invoice IN-25 exceeds the approved S$1,300.00 by S$115.00. Hold and ask finance to reconcile."}]},"it":{"label":"IT support","choices":["Routine queue","Urgent incident"],"rows":[{"raw":"Ticket IT-31, Finance: new employee needs a laptop next week. Loaner available; no one is blocked.","expected":0,"replay":"Single planned request with a workaround. Keep it in normal fulfilment."},{"raw":"Ticket IT-32, Service desk: three teams cannot access customer orders. The outage is active and there is no workaround.","expected":1,"replay":"Three teams are blocked and no workaround exists. Route to the incident owner as urgent."}]},"service":{"label":"Service requests","choices":["Standard response","Escalate today"],"rows":[{"raw":"Request SR-11: one customer asks for a copy of a closed order confirmation. No approaching deadline.","expected":0,"replay":"Single routine document request with no deadline. Follow the normal response queue."},{"raw":"Request SR-12: repeated delivery failure for a customer with an installation scheduled today; no alternative delivery has been confirmed.","expected":1,"replay":"A repeat failure threatens a same-day installation. Escalate to an owner who can arrange an alternative."}]}};
 const rules={invoices:'Hold if the invoice total differs from the approved PO total. Even a match still needs approval.',it:'Urgent means several users or teams cannot work and have no workaround.',service:'Escalate a repeated issue that threatens a same-day commitment.'};
 const e=id=>document.getElementById(id),runs={};let active=null;
+const completedTrials=[],decisionEvents=[];
+function refreshStats(){
+ const key=e('lane').value,set=completedTrials.filter(r=>r.key===key),last=set.at(-1);
+ e('m-reviewed').textContent=decisionEvents.filter(x=>x.key===key&&x.event==='Route selected').length;
+ e('m-trials').textContent=set.length;
+ e('m-errors').textContent=last?String(set.reduce((s,r)=>s+r.metrics.missed,0)):'—';
+ e('m-time').textContent=last?(last.metrics.seconds/last.metrics.count).toFixed(1)+' s':'—';
+}
+function auditEvent(run,event,record,result){
+ const x={when:new Date().toISOString(),key:run.key,mode:run.mode,event,record,result};decisionEvents.push(x);
+ const li=document.createElement('li'),time=put(li,'time',x.when.slice(11,19)+' UTC');time.dateTime=x.when;
+ put(li,'span',dataset[x.key].label+' / '+x.mode+' / '+event+(record?' / '+record:'')+(result?' / '+result:''));
+ e('audit-events').prepend(li);e('audit-empty').hidden=true;e('export-audit').disabled=false;refreshStats();
+}
+function benchmark(group){
+ const man=group.manual,assisted=[group.assisted,group.local].filter(Boolean).sort((a,b)=>b.completedAt-a.completedAt)[0];
+ if(!man||!assisted){put(e('report'),'p','Complete both trial modes to unlock a side-by-side comparison.');return}
+ const m=man.metrics,a=assisted.metrics;
+ const grid=put(e('report'),'div','');grid.className='compare-grid';
+ const mode=assisted.mode==='local'?'Live local AI':'AI replay';
+ function card(label,value,note){const c=put(grid,'div','');c.className='compare-card';put(c,'span',label);put(c,'strong',value);put(c,'p',note);}
+ const perM=m.seconds/m.count,perA=a.seconds/a.count,delta=perM-perA;
+ card('Time per record',Math.abs(delta).toFixed(1)+' s '+(delta>=0?'faster':'slower'),mode+' vs manual: '+perA.toFixed(1)+' s vs '+perM.toFixed(1)+' s.');
+ card('Cost per record',currency(a.cost/a.count),mode+' vs '+currency(m.cost/m.count)+' manually, using the rate entered for each trial.');
+ card('Quality check',a.errors<=m.errors&&a.missed===0?'No worse in this trial':'Review before rollout',mode+': '+a.errors+' routing errors, '+a.missed+' missed exceptions. Manual: '+m.errors+' errors.');
+}
+function downloadAudit(){
+ const rows=[['UTC','Workstream','Trial','Event','Record','Decision'],...decisionEvents.map(x=>[x.when,dataset[x.key].label,x.mode,x.event,x.record,x.result])];
+ const encode=x=>'"'+String(x).replaceAll('"','""')+'"';
+ const blob=new Blob([rows.map(r=>r.map(encode).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='workflow-lab-session-audit.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
 function currency(n){return new Intl.NumberFormat('en-SG',{style:'currency',currency:'SGD'}).format(n)}
 function put(parent,tag,msg){const n=document.createElement(tag);n.textContent=msg;parent.append(n);return n}
 function flowStep(step){document.documentElement.dataset.flowStep=step;for(const node of document.querySelectorAll('[data-step]'))node.classList.toggle('is-active',node.dataset.step===step);}
@@ -43,7 +107,7 @@ function lock(value){for(const id of ['manual','assisted','local','lane','rate',
 function begin(mode){
  if(active||!e('rate').reportValidity()||!e('extra').reportValidity())return;
  active={mode,key:e('lane').value,rate:+e('rate').value,extra:+e('extra').value,i:0,start:performance.now(),decisions:[]};
- flowStep(mode==='manual'?'intake':'policy');lock(true);show();
+ flowStep(mode==='manual'?'intake':'policy');lock(true);auditEvent(active,'Trial started','','');show();e('work').focus();
 }
 function score(r,ms){
  const count=r.decisions.length,seconds=Math.max(ms/1000,.001),errors=r.decisions.filter(x=>x.choice!==x.expected).length;
@@ -52,6 +116,7 @@ function score(r,ms){
 function update(){
  const group=runs[e('lane').value];e('report').replaceChildren();
  if(!group){put(e('report'),'p','No completed trials for this process yet.');return}
+ benchmark(group);
  for(const [mode,r] of Object.entries(group)){
  const section=put(e('report'),'article','');const s=r.metrics;
  put(section,'h3',mode==='manual'?'Manual review':mode==='local'?'Local AI assistance':'AI replay assistance');
@@ -62,7 +127,7 @@ function update(){
 async function show(){
  const r=active,set=dataset[r.key],row=set.rows[r.i],index=r.i;
  e('record').hidden=false;e('source').textContent=row.raw;e('policy').textContent=rules[r.key];
- e('progress').textContent=set.label+' · record '+(index+1)+' of '+set.rows.length;
+ e('progress').textContent=set.label+' · Case '+(index+1)+' of '+set.rows.length+' · Awaiting human decision';
  e('suggestion').textContent=r.mode==='assisted'?'AI replay suggestion: '+row.replay:'';
  e('choices').replaceChildren();
  for(const [i,label] of set.choices.entries()){
@@ -70,11 +135,12 @@ async function show(){
   button.addEventListener('click',()=>{
     if(active!==r||r.i!==index)return;
     flowStep('human');r.decisions.push({label:'Record '+(index+1),choice:i,expected:row.expected,name:label,correct:set.choices[row.expected]});
+    auditEvent(r,'Route selected','Record '+(index+1),label+(i===row.expected?' (correct)':' (expected '+set.choices[row.expected]+')'));
     r.i++;if(r.i===set.rows.length){
-      r.metrics=score(r,performance.now()-r.start);
+      r.metrics=score(r,performance.now()-r.start);r.completedAt=performance.now();completedTrials.push(r);auditEvent(r,'Trial completed','','');
       (runs[r.key]??={})[r.mode]=r;active=null;lock(false);
-      e('record').hidden=true;e('progress').textContent='Trial complete. Review the measured results below.';update();
-    }else show();
+      e('record').hidden=true;e('progress').textContent='Trial complete. Review the measured results below.';update();e('results').focus();
+    }else{show();e('work').focus();}
   });
  }
  if(r.mode==='local'){
@@ -85,12 +151,12 @@ async function show(){
    if(!res.ok)throw new Error('unavailable');
    const data=await res.json();message='Local AI suggestion: '+data.note;
   }catch{
-   if(active===r){active=null;lock(false);e('record').hidden=true;e('progress').textContent='Local inference unavailable. No timing was recorded. Check Ollama or try the replay.';}return;
+   if(active===r){auditEvent(r,'Local inference unavailable','','Not scored');active=null;lock(false);e('record').hidden=true;e('progress').textContent='Local inference unavailable. No timing was recorded. Check Ollama or try the replay.';}return;
   }
   if(active!==r||r.i!==index)return;e('suggestion').textContent=message;
   for(const b of e('choices').children)b.disabled=false;
  }
 }
 e('manual').onclick=()=>begin('manual');e('assisted').onclick=()=>begin('assisted');e('local').onclick=()=>begin('local');
-e('lane').onchange=update;e('abandon').onclick=()=>{active=null;lock(false);flowStep('intake');e('record').hidden=true;e('progress').textContent='Trial discarded.'};
+e('lane').onchange=()=>{update();refreshStats();};e('export-audit').onclick=downloadAudit;e('abandon').onclick=()=>{if(active)auditEvent(active,'Trial discarded','','Not scored');active=null;lock(false);flowStep('intake');e('record').hidden=true;e('progress').textContent='Trial discarded.'};
 </script><script type="module" src="./workflow-scene.js"></script></body></html>
