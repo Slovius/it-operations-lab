@@ -58,6 +58,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             self.send(200, PAGE.encode(), "text/html; charset=utf-8")
+        elif self.path == "/workflow-scene.js":
+            self.send(200, Path(__file__).with_name("workflow-scene.js").read_bytes(), "text/javascript; charset=utf-8")
         else:
             self.send_error(404)
 
