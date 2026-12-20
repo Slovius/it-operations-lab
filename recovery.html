@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IT Operations Portfolio Lab</title>
+<style>
+:root{color-scheme:light;--ink:#132237;--muted:#47596b;--teal:#006359;--bg:#f2f6f7;--line:#d0dce0}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}main{max-width:1040px;margin:auto;padding:clamp(16px,4vw,48px)}header{background:#112637;color:white;border-radius:20px;padding:clamp(20px,4vw,42px)}h1{font-size:clamp(26px,5vw,46px);line-height:1.12;margin:.2em 0}h2{margin:0}p{margin:.6rem 0}.eyebrow{color:#9ceadc;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}button{font:inherit;font-weight:650;cursor:pointer;border:1px solid var(--teal);background:white;color:var(--teal);border-radius:8px;padding:8px 12px}button[aria-pressed=true],button:hover:not(:disabled){background:var(--teal);color:white}button:focus-visible{outline:3px solid #a44000;outline-offset:3px}button:disabled{cursor:default;opacity:.65}section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,28px);margin-bottom:14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:16px}article{border:1px solid var(--line);border-radius:10px;padding:14px}h3{margin:0}.status{font-weight:bold;color:var(--teal)}.muted{color:var(--muted)}#notice{min-height:1.5em;margin-top:.75rem}footer{color:var(--muted);font-size:.9rem}ol{padding-left:1.5rem}
+</style></head><body><main>
+<header><span class="eyebrow">Independent portfolio demo</span><h1>IT Operations Lab</h1><p>Run three everyday IT workflows with fictional records. No sign-in or live systems.</p></header>
+<nav aria-label="Scenarios"><button data-view="infra" aria-pressed="true">Infrastructure</button><button data-view="erp" aria-pressed="false">Purchase controls</button><button data-view="support" aria-pressed="false">Service delivery</button></nav>
+<section aria-labelledby="heading"><h2 id="heading"></h2><p class="muted" id="intro"></p><div class="cards" id="cards"></div><p id="notice" role="status"></p></section>
+<section aria-labelledby="log-heading"><h2 id="log-heading">Decision log</h2><p class="muted" id="empty">Run an action to see its result here.</p><ol id="log"></ol><button id="reset">Reset demo</button></section>
+<footer>Simulated workflows only. No employee, vendor or production data. The demo does not connect to Business Central or any other service.</footer>
+</main><script>
+'use strict';
+const initial={
+ infra:[{id:'APP-01',title:'APP-01 · Identity service',detail:'Backup completed. Restore already verified.',state:'Restore verified',done:true},{id:'APP-02',title:'APP-02 · Finance app',detail:'Backup completed. A restore check is still pending.',state:'Restore check due'}],
+ erp:[{id:'INV-201',title:'INV-201 · Licences',po:82500,invoice:82500,state:'Awaiting match'},{id:'INV-202',title:'INV-202 · Equipment',po:130000,invoice:141500,state:'Awaiting match'}],
+ support:[{id:'RQ-301',title:'RQ-301 · Shared Wi-Fi outage',detail:'Multiple teams affected. No workaround.',impact:'broad',workaround:false,state:'Untriaged'},{id:'RQ-302',title:'RQ-302 · New starter setup',detail:'One user affected. A loaner is available.',impact:'single',workaround:true,state:'Untriaged'}]
+};
+const scenarios={infra:['Recovery readiness','A successful backup is not proof of recovery. Record a simulated restore result before treating the asset as ready.','Record simulated restore pass'],erp:['Purchase invoice matching','Compare each invoice with its corresponding purchase order. If totals differ, hold the invoice for review.','Check match'],support:['Service request triage','Classify each request based on affected users and workaround availability.','Assign priority']};
+const money=n=>new Intl.NumberFormat('en-SG',{style:'currency',currency:'SGD'}).format(n/100);
+function outcome(view,r){
+ if(view==='infra')return ['Restore verified','Simulated restore pass recorded.'];
+ if(view==='erp'){const delta=r.invoice-r.po;return delta===0?['Matched','Invoice total equals purchase order total.']:['On hold','Invoice differs from purchase order by '+money(Math.abs(delta))+'; refer to finance.'];}
+ return r.impact==='broad'&&!r.workaround?['P1 · Major incident','Escalate shared outage to the duty owner.']:['P3 · Routine request','Queue fulfilment; workaround available.'];
+}
+const get=id=>document.getElementById(id);
+let state=structuredClone(initial),view='infra';
+function item(tag,value,cls){const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;return el;}
+function render(focusId){
+ const [title,intro,label]=scenarios[view];get('heading').textContent=title;get('intro').textContent=intro;get('cards').replaceChildren();
+ for(const r of state[view]){
+   let card=document.createElement('article'),button=item('button',r.done?'Check complete':label);
+   button.disabled=!!r.done;button.type='button';
+   const heading=item('h3',r.title);heading.tabIndex=-1;heading.id=r.id;
+   card.append(heading,item('p',r.detail||'Purchase order '+money(r.po)+' · Invoice '+money(r.invoice)),item('p',r.state,'status'),button);
+   button.addEventListener('click',()=>{
+     if(r.done)return;
+     const [next,reason]=outcome(view,r);r.state=next;r.done=true;
+     get('log').prepend(item('li',r.id+' · '+next+'. '+reason));get('empty').hidden=true;
+     render(r.id);get('notice').textContent=reason;
+   });get('cards').append(card);
+ }
+ if(focusId)get(focusId).focus();
+}
+for(const b of document.querySelectorAll('nav button'))b.addEventListener('click',()=>{view=b.dataset.view;for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',String(x===b));get('notice').textContent='';render();});
+get('reset').addEventListener('click',()=>{state=structuredClone(initial);get('log').replaceChildren();get('empty').hidden=false;render();get('notice').textContent='Sample records reset.';});render();
+</script></body></html>
