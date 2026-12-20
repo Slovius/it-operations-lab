@@ -22,6 +22,10 @@ A practical framework by **Tan Kian Boon (Sky Tan)** for Singapore businesses ad
 
 **What an employer gets:** Someone who can turn a business bottleneck into a controlled pilot, bring IT and operations together, train the people doing the work, and show the numbers before asking for a wider rollout. Workflow Lab demonstrates the technique; it does not claim production savings.
 
+## Visual layer
+
+The animated workflow uses a pinned [Three.js](https://threejs.org/) module. It honours reduced-motion settings and falls back to an inline illustration if WebGL or the module is unavailable. The timed trials work in either case.
+
 ## Optional: live model on your computer
 
 With an existing local Ollama installation and an installed local model, run:
