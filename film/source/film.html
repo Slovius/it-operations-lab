@@ -66,13 +66,13 @@ my('m2', 'AI is always right.', [['It makes mistakes.', .8], ['A person must alw
 my('m3', 'AI will leak our secrets.', [['Only if it is set up badly.', .2], ['Set up well, your data stays with you.', 2.6]], '', S('turn'));
 put(a('turn'), a('turn', 1) - .1, 'c', [['ml', 'Companies don’t need'], ['ml', 'more software.', { at: a('turn') + .8 }]]);
 put(a('turn', 1), S('sky') - .5, 't', [['lg', 'They need someone'], ['lg', 'to lead the change.', { at: a('turn', 1) + .75 }]]);
-put(a('sky') + .25, a('sky', 1) - .1, 't', [['xl', 'Sky Tan'], ['sm g', 'Tan Kian Boon', { at: a('sky') + .8 }]]);
+put(a('sky') + .25, a('sky', 1) - .1, 't', [['xm', 'Hi, I am Sky Tan.'], ['sm g', 'Tan Kian Boon', { at: a('sky') + 1 }]]);
 [['10+ years', 'keeping company technology running'], ['80 people', 'moved to Microsoft 365, about'], ['50 people', 'supported on finance and operations systems']].forEach(([n, x], i) => put(a('sky', i + 1), a('sky', i + 2) - .1, 't', [['xm', (i ? 'About ' : '') + n], ['md g', i === 1 ? 'moved to Microsoft 365' : x, { at: a('sky', i + 1) + .7 }]]));
-put(a('sky', 4), S('plan') - .5, 't', [['lg', 'Hire Sky, and you'], ['lg', 'get the assurance.', { at: a('sky', 4) + .8 }]]);
+put(a('sky', 4), S('plan') - .5, 't', [['ml', 'I am here to provide you'], ['ml', 'the assurance towards', { at: a('sky', 4) + 1.2 }], ['ml', 'the improvement.', { at: a('sky', 4) + 2.3 }]]);
 put(a('plan') + .3, a('plan', 1) - .1, 'l', [['lg', 'The plan.'], ['md g', '12 months.', { at: a('plan') + 1.4 }], ['md', '5 steps.', { at: a('plan') + 2.3 }]]);
 [['Month 1', ['Find the', 'slow spot.']], ['Month 2', ['Tidy the', 'information.']], ['Months 3 to 4', ['Let AI do', 'the busywork.']], ['Months 5 to 6', ['Bring everyone', 'along.']], ['Months 7 to 12', ['Prove it,', 'then grow.']]].forEach(([m, x], i) => put(a('plan', i + 1), (i < 4 ? a('plan', i + 2) - .1 : S('built') - .5), 'l', [['md', m, { col: `var(--c${i})` }], ['ml g2', x[0], { at: a('plan', i + 1) + .1 }], ['ml', x[1], { at: a('plan', i + 1) + .3 }]]));
-put(a('built'), a('built', 1) - .1, 't', [['ml', 'Sky doesn’t just recommend tools.']]);
-put(a('built', 1), a('built', 2) - .15, 't', [['xl', 'Sky builds them.']]);
+put(a('built'), a('built', 1) - .1, 't', [['ml', 'I don’t just recommend tools.']]);
+put(a('built', 1), a('built', 2) - .15, 't', [['xl', 'I build them.']]);
 put(a('built', 2), a('built', 3) - .1, 't', [['ml', 'In-house systems that watch'], ['ml', 'over every computer.', { at: a('built', 2) + 1.1 }]]);
 put(a('built', 3), a('built', 4) - .1, 't', [['ml', 'Problems found.'], ['ml', 'Fixed from one place.', { at: a('built', 3) + 1.2, col: c2 }]]);
 put(a('built', 4), a('built', 5) - .1, 't', [['ml', 'Weak spots closed.']]);

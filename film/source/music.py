@@ -73,13 +73,14 @@ for c in(0,1):
     ir=lp(rng.standard_normal(n),4200)*np.exp(-x*2.1)*np.clip(x/.02,0,1);ir/=np.sqrt((ir**2).sum());M=1<<int(np.ceil(np.log2(N+n)));dry[:,c]+=.55*np.fft.irfft(np.fft.rfft(wet[:,c],M)*np.fft.rfft(ir,M),M)[:N]
 m=dry/np.percentile(abs(dry),99.9)*.5;m=np.tanh(m*1.1)/1.1
 # dip the music while the voice speaks
-v,vs=sf.read(S+'voice.wav');sp=np.zeros(N)
+sp=np.zeros(N)
 for c in Q.values():
     for l in c['lines']:sp[int((l['t0']-.15)*sr):int((l['t1']+.1)*sr)]=1
 k=int(.35*sr);cs=np.cumsum(np.concatenate([np.zeros(k),sp,np.zeros(k)]));sm=(cs[k:]-cs[:-k])[k//2:k//2+N]/k
 m*=(1-.72*sm)[:,None];fo=np.clip((END-np.arange(N)/sr)/2.5,0,1)[:,None];m*=fo
-v=np.interp(np.arange(N)/sr,np.arange(len(v))/vs,v,right=0)
-fin=lambda y:y
-room=np.fft.irfft(np.fft.rfft(v,M)*np.fft.rfft(ir*np.exp(-x*5),M),M)[:N]
-print('voice rms',np.sqrt((v[sp>0]**2).mean()),'music rms under voice',np.sqrt((m[sp>0]**2).mean()))
-sf.write(S+'mix.wav',np.clip(m*.42+(v*1.25+room*.05)[:,None],-1,1),sr);sf.write(S+'music.wav',m,sr)
+for tag in('f','m'):
+  v,vs=sf.read(S+f'voice_{tag}.wav')
+  v=np.interp(np.arange(N)/sr,np.arange(len(v))/vs,v,right=0)
+  room=np.fft.irfft(np.fft.rfft(v,M)*np.fft.rfft(ir*np.exp(-x*5),M),M)[:N]
+  print(tag,'voice rms',np.sqrt((v[sp>0]**2).mean()),'music rms under voice',np.sqrt((m[sp>0]**2).mean()))
+  sf.write(S+f'mix_{tag}.wav',np.clip((m*(.42 if tag=='f' else .36)+(v*1.25+room*.05)[:,None])*.7,-1,1),sr)

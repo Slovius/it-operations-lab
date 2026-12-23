@@ -167,186 +167,186 @@
   "start": 69.42337499999998,
   "lines": [
    {
-    "text": "Meet Sky Tan.",
+    "text": "Hi, I am Sky Tan.",
     "t0": 69.423,
-    "t1": 70.472
+    "t1": 70.711
    },
    {
-    "text": "More than ten years, keeping company technology running, and making it better.",
-    "t0": 71.472,
-    "t1": 75.602
+    "text": "I have spent more than ten years keeping company technology running, and making it better.",
+    "t0": 71.711,
+    "t1": 76.277
    },
    {
-    "text": "A move to Microsoft 365, led for about eighty people.",
-    "t0": 76.102,
-    "t1": 80.408
+    "text": "I led the move to Microsoft 365 for about eighty people.",
+    "t0": 76.777,
+    "t1": 81.198
    },
    {
-    "text": "Finance and operations systems, supported for about fifty.",
-    "t0": 80.908,
-    "t1": 84.441
+    "text": "And I supported the finance and operations systems for about fifty.",
+    "t0": 81.698,
+    "t1": 85.517
    },
    {
-    "text": "Hire Sky, and you get the assurance.",
-    "t0": 85.241,
-    "t1": 87.349
+    "text": "I am here to provide you the assurance towards the improvement.",
+    "t0": 86.317,
+    "t1": 89.433
    }
   ],
-  "end": 88.349
+  "end": 90.433
  },
  {
   "id": "plan",
-  "start": 88.94941666666664,
+  "start": 91.03324999999997,
   "lines": [
    {
     "text": "It starts with a plan. Twelve months. Five steps.",
-    "t0": 88.949,
-    "t1": 91.777
+    "t0": 91.033,
+    "t1": 93.861
    },
    {
     "text": "Find the slow spot.",
-    "t0": 92.477,
-    "t1": 93.644
+    "t0": 94.561,
+    "t1": 95.727
    },
    {
     "text": "Tidy the information.",
-    "t0": 94.444,
-    "t1": 95.649
+    "t0": 96.527,
+    "t1": 97.733
    },
    {
     "text": "Let AI do the busywork, while people make the decisions.",
-    "t0": 96.449,
-    "t1": 99.652
+    "t0": 98.533,
+    "t1": 101.736
    },
    {
     "text": "Bring everyone along.",
-    "t0": 100.352,
-    "t1": 101.513
+    "t0": 102.436,
+    "t1": 103.597
    },
    {
     "text": "Then prove it, and grow.",
-    "t0": 102.313,
-    "t1": 103.531
+    "t0": 104.397,
+    "t1": 105.615
    }
   ],
-  "end": 104.731
+  "end": 106.815
  },
  {
   "id": "built",
-  "start": 105.13149999999997,
+  "start": 107.2153333333333,
   "lines": [
    {
-    "text": "And Sky doesn't just recommend tools.",
-    "t0": 105.131,
-    "t1": 107.075
+    "text": "I don't just recommend tools.",
+    "t0": 107.215,
+    "t1": 108.706
    },
    {
-    "text": "Sky builds them.",
-    "t0": 107.425,
-    "t1": 108.466
+    "text": "I build them.",
+    "t0": 109.056,
+    "t1": 109.868
    },
    {
     "text": "In-house systems that watch over company computers.",
-    "t0": 109.266,
-    "t1": 112.239
+    "t0": 110.668,
+    "t1": 113.641
    },
    {
     "text": "Problems are found and fixed from one place, so people get back to work.",
-    "t0": 112.639,
-    "t1": 116.611
+    "t0": 114.041,
+    "t1": 118.013
    },
    {
     "text": "Weak spots are easier to find, and close.",
-    "t0": 117.111,
-    "t1": 119.5
+    "t0": 118.513,
+    "t1": 120.902
    },
    {
     "text": "And the AI runs on the company's own machines.",
-    "t0": 120.0,
-    "t1": 122.753
+    "t0": 121.402,
+    "t1": 124.155
    }
   ],
-  "end": 123.753
+  "end": 125.155
  },
  {
   "id": "shield",
-  "start": 124.25308333333331,
+  "start": 125.65508333333331,
   "lines": [
    {
     "text": "Because today, attackers use AI too.",
-    "t0": 124.253,
-    "t1": 126.594
+    "t0": 125.655,
+    "t1": 127.996
    },
    {
     "text": "So the defence has to be just as smart.",
-    "t0": 127.294,
-    "t1": 129.403
+    "t0": 128.696,
+    "t1": 130.805
    },
    {
     "text": "AI learns what normal looks like, on every computer.",
-    "t0": 130.103,
-    "t1": 133.266
+    "t0": 131.505,
+    "t1": 134.668
    },
    {
     "text": "When something acts strangely, it can cut that machine off, before the attack spreads.",
-    "t0": 133.766,
-    "t1": 138.32
+    "t0": 135.168,
+    "t1": 139.722
    },
    {
     "text": "And if someone copies thousands of customer files at two in the morning, it raises the alarm.",
-    "t0": 139.02,
-    "t1": 144.268
+    "t0": 140.422,
+    "t1": 145.67
    }
   ],
-  "end": 145.368
+  "end": 146.77
  },
  {
   "id": "save",
-  "start": 145.86824999999993,
+  "start": 147.27024999999992,
   "lines": [
    {
     "text": "Done right, the savings are real.",
-    "t0": 145.868,
-    "t1": 147.636
+    "t0": 147.27,
+    "t1": 149.038
    },
    {
     "text": "One Singapore company now saves eight hundred and fifty hours of staff time, every month.",
-    "t0": 148.336,
-    "t1": 153.44
+    "t0": 149.738,
+    "t1": 154.842
    },
    {
     "text": "With a two hundred and fifty-seven percent return, in the first year.",
-    "t0": 154.04,
-    "t1": 157.635
+    "t0": 155.442,
+    "t1": 159.037
    },
    {
     "text": "And worldwide, for companies that use AI widely in security, a data breach costs nearly two million US dollars less, on average.",
-    "t0": 158.335,
-    "t1": 167.049
+    "t0": 159.737,
+    "t1": 168.451
    }
   ],
-  "end": 168.249
+  "end": 169.651
  },
  {
   "id": "end",
-  "start": 168.84870833333324,
+  "start": 170.25070833333322,
   "lines": [
    {
     "text": "Start small. Prove it. Then grow.",
-    "t0": 168.849,
-    "t1": 170.73
+    "t0": 170.251,
+    "t1": 172.132
    },
    {
     "text": "Flow Plan. A corporate plan, and AI transition roadmap.",
-    "t0": 171.73,
-    "t1": 175.339
+    "t0": 173.132,
+    "t1": 176.741
    },
    {
     "text": "For your consideration.",
-    "t0": 176.639,
-    "t1": 177.927
+    "t0": 178.041,
+    "t1": 179.329
    }
   ],
-  "end": 182.927
+  "end": 184.329
  }
 ]
