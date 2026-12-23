@@ -1,6 +1,7 @@
 // The threads behind Flow Plan. Every strand is a piece of work; its colour is a department.
 // "comb"   : strands right of the gate are tangled, strands left of it run in clean lanes.
 // "tunnel" : the camera rides the strands through five gates; each gate removes some tangle.
+// "shield" : the strands wrap into a sphere that stops incoming sparks before they reach the core.
 import * as T from './vendor/three.min.js';
 
 export const COLORS = ['#dc917f', '#dbc08c', '#86bba8', '#7f9fce', '#ab95c9'];
@@ -42,7 +43,17 @@ vec4 tunnel(float t){
   return vec4(path(z) + vec2(cos(ang), sin(ang))*r, z, m);
 }
 
-vec4 strand(float t){ return uMode < .5 ? comb(t) : tunnel(t); }
+vec4 shield(float t){
+  float a = aStrand.z*6.283, c = aStrand.w*2. - 1., s = sqrt(1. - c*c);
+  vec3 n = vec3(s*cos(a), c, s*sin(a));
+  vec3 e1 = normalize(cross(n, abs(c) > .9 ? vec3(1., 0., 0.) : vec3(0., 1., 0.))), e2 = cross(n, e1);
+  float th = t*6.3 + uTime*.06, spin = uTime*.09;
+  vec3 p = (e1*cos(th) + e2*sin(th)) * (2. + aStrand.y*.16 + .03*sin(th*3. + uTime));
+  p.xz = mat2(cos(spin), sin(spin), -sin(spin), cos(spin))*p.xz;
+  return vec4(p, .55);
+}
+
+vec4 strand(float t){ return uMode < .5 ? comb(t) : uMode < 1.5 ? tunnel(t) : shield(t); }
 
 void main(){
   float t = position.x, e = .0022;
@@ -56,12 +67,12 @@ void main(){
   v += side * position.y * px * dist * uPx;
   vSide = position.y; vT = t; vMess = p.w; vSeed = aStrand.z; vShift = uMode < .5 ? 0. : -uFrom*4./58.;
   vColor = uColors[int(aStrand.x + .5)];
-  vFade = uMode < .5 ? 1. : exp(-dist*.05) * smoothstep(.4, 2.6, dist) * 1.25;
+  vFade = uMode < .5 ? 1. : uMode > 1.5 ? smoothstep(9.8, 5.4, dist)*.85 + .15 : exp(-dist*.05) * smoothstep(.4, 2.6, dist) * 1.25;
   gl_Position = projectionMatrix*vec4(v, 1.);
 }`;
 
 const frag = /* glsl */`
-uniform float uTime, uMode, uDim, uInk;
+uniform float uTime, uMode, uDim, uInk, uVeil;
 uniform vec2 uRes;
 varying float vSide, vT, vMess, vSeed, vFade, vShift;
 varying vec3 vColor;
@@ -73,7 +84,7 @@ void main(){
   // Keep the threads quiet underneath the headline.
   vec2 uv = gl_FragCoord.xy / uRes;
   float quiet = uMode < .5 ? smoothstep(.62, .42, uv.x) * smoothstep(.3, .44, uv.y) : smoothstep(.56, .36, uv.x);
-  a *= 1. - uDim * quiet;
+  a *= (1. - uDim * quiet) * uVeil;
   gl_FragColor = vec4(mix(vColor, vec3(1.), pulse*.55) * a * (1. + pulse*2.2), 1.);
 }`;
 
@@ -93,6 +104,28 @@ varying float vGlow;
 void main(){
   float r = length(gl_PointCoord - .5)*2.;
   gl_FragColor = vec4(vec3(.82, .86, 1.) * pow(max(0., 1. - r), 1.8) * vGlow, 1.);
+}`;
+
+const sparkVert = /* glsl */`
+uniform float uTime, uSize;
+attribute float aSeed;
+varying float vGlow, vHit;
+void main(){
+  float k = fract(uTime*(.07 + aSeed*.05) + aSeed*17.);
+  float hit = smoothstep(.8, .82, k);
+  float r = mix(8.5, 2.12, min(k/.8, 1.));
+  vHit = hit;
+  vGlow = smoothstep(0., .25, k) * (1. - smoothstep(.82, 1., k));
+  vec4 v = modelViewMatrix*vec4(position*r, 1.);
+  gl_PointSize = uSize*(7. + hit*(k - .8)*90.);
+  gl_Position = projectionMatrix*v;
+}`;
+const sparkFrag = /* glsl */`
+varying float vGlow, vHit;
+void main(){
+  float r = length(gl_PointCoord - .5)*2.;
+  float dot_ = pow(max(0., 1. - r), 1.6), ring = smoothstep(.18, 0., abs(r - .78))*.5;
+  gl_FragColor = vec4(vec3(1., .56, .45) * mix(dot_*2., ring, vHit) * vGlow, 1.);
 }`;
 
 const pathAt = z => [Math.sin(z * .085) * 2.2, Math.cos(z * .07) * 1.1];
@@ -122,7 +155,7 @@ export function createFlow(canvas) {
 
   const hex = c => new T.Vector3(...[1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255));
   const u = {
-    uTime: { value: 0 }, uGate: { value: 0 }, uMode: { value: 0 }, uPx: { value: .001 }, uFrom: { value: 0 }, uInk: { value: .5 }, uDim: { value: 0 },
+    uTime: { value: 0 }, uGate: { value: 0 }, uMode: { value: 0 }, uPx: { value: .001 }, uFrom: { value: 0 }, uInk: { value: .5 }, uVeil: { value: 1 }, uDim: { value: 0 },
     uHalf: { value: new T.Vector2(5, 3) }, uLevel: { value: new T.Vector2() }, uAmp: { value: new T.Vector2() },
     uRes: { value: new T.Vector2(1, 1) }, uColors: { value: COLORS.map(hex) },
   };
@@ -164,6 +197,24 @@ export function createFlow(canvas) {
   });
   scene.add(rings);
 
+  const guard = new T.Group(), sparkPos = [], sparkSeed = [];
+  for (let i = 0; i < 80; i++) {
+    const a = hash(i + 301) * 6.283, c = hash(i + 501) * 2 - 1, s = Math.sqrt(1 - c * c);
+    sparkPos.push(s * Math.cos(a), c, s * Math.sin(a)); sparkSeed.push(hash(i + 701));
+  }
+  const sparkGeo = new T.BufferGeometry();
+  sparkGeo.setAttribute('position', new T.BufferAttribute(new Float32Array(sparkPos), 3));
+  sparkGeo.setAttribute('aSeed', new T.BufferAttribute(new Float32Array(sparkSeed), 1));
+  const sparks = new T.Points(sparkGeo, new T.ShaderMaterial({
+    uniforms: starU, vertexShader: sparkVert, fragmentShader: sparkFrag,
+    blending: T.AdditiveBlending, transparent: true, depthTest: false, depthWrite: false,
+  }));
+  sparks.frustumCulled = false;
+  const core = new T.LineSegments(new T.EdgesGeometry(new T.IcosahedronGeometry(.62, 1)),
+    new T.LineBasicMaterial({ color: 0xf2f3ff, transparent: true, opacity: .75 }));
+  guard.add(sparks, core);
+  scene.add(guard);
+
   let w = 0, h = 0, ratio = Math.min(devicePixelRatio || 1, 2), wide = true;
   const drift = { x: 0, y: 0, tx: 0, ty: 0 };
 
@@ -177,19 +228,21 @@ export function createFlow(canvas) {
     starU.uSize.value = 1.7 * ratio;
   }
 
-  // state: { mode:'comb'|'tunnel', gate:0..1, step:0..4, time:seconds, dim, level, still }
+  // view: { mode: 'comb'|'tunnel'|'shield', gate, level, step, veil, dim, time, still }
   function render(s) {
     if (!w || !h) return;
-    const tunnel = s.mode === 'tunnel';
+    const tunnel = s.mode === 'tunnel', shield = s.mode === 'shield';
     drift.x = ease(drift.x, s.still ? 0 : drift.tx, .05);
     drift.y = ease(drift.y, s.still ? 0 : drift.ty, .05);
-    camera.fov = tunnel ? (wide ? 58 : 82) : 35;
+    camera.fov = tunnel ? (wide ? 58 : 82) : shield ? (wide ? 42 : 62) : 35;
     camera.aspect = w / h;
     const tan = Math.tan(camera.fov * Math.PI / 360);
     u.uPx.value = tan * 2 / h;
-    u.uMode.value = tunnel ? 1 : 0;
+    u.uMode.value = tunnel ? 1 : shield ? 2 : 0;
+    u.uVeil.value = s.veil ?? 1;
+    guard.visible = shield;
     u.uTime.value = s.time;
-    u.uDim.value = wide && (tunnel || s.dim) ? .82 : 0;
+    u.uDim.value = wide && (tunnel || shield || s.dim) ? .82 : 0;
     rings.visible = tunnel;
     stars.rotation.z = s.time * .006;
     if (tunnel) {
@@ -205,6 +258,12 @@ export function createFlow(canvas) {
         g.children[0].material.opacity = .22 + near * .5;
         g.children[1].material.opacity = .04 + near * .1;
       });
+    } else if (shield) {
+      camera.position.set(drift.x * .8, drift.y * .5, 8.4 - s.step * .55);
+      camera.lookAt(0, 0, 0);
+      camera.setViewOffset(w, h, wide ? -w * .23 : 0, wide ? 0 : h * .22, w, h);
+      core.rotation.set(s.time * .1, s.time * .16, 0);
+      u.uInk.value = .4;
     } else {
       camera.clearViewOffset();
       const hy = tan * CAM_Z, hx = hy * camera.aspect;
