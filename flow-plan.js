@@ -66,6 +66,31 @@ addEventListener('keydown', ev => {
   else if (ev.key === 'Escape') present(false);
 });
 
+/* ---------- Entrances ---------- */
+for (const h of $$('h1, .light h2, .close h2')) {
+  const words = h.textContent.trim().split(/\s+/);
+  h.replaceChildren(...words.flatMap((t, i) => { const s = el('span', t, 'w'); s.style.setProperty('--n', i); return i ? [' ', s] : [s]; }));
+}
+for (const s of $$('[data-stop]')) {
+  $$('.sub, .lede, .hero-copy .cta, .gap > *, .head > p, .tabs, .desk, .proof li, tr, .real, .pitch, .role, .facts > div, .close li, .close .cta', s)
+    .forEach((n, i) => { n.classList.add('rise'); n.style.setProperty('--n', i); });
+}
+function countUp(b) {
+  const end = parseInt(b.textContent, 10), from = performance.now();
+  const tick = now => {
+    const k = clamp((now - from) / 1500, 0, 1);
+    b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + '%';
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const enter = new IntersectionObserver(es => es.forEach(x => {
+  if (!x.isIntersecting) return;
+  enter.unobserve(x.target); x.target.classList.add('in');
+  if (!reduced.matches) $$('.proof b, .pct', x.target).forEach(countUp);
+}), { rootMargin: '0px 0px -18% 0px' });
+$$('[data-stop]').forEach(s => enter.observe(s));
+
 /* ---------- Dot charts ---------- */
 for (const box of $$('.dots')) {
   const n = +box.dataset.n;

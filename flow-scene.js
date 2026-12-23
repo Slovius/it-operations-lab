@@ -3,8 +3,8 @@
 // "tunnel" : the camera rides the strands through five gates; each gate removes some tangle.
 import * as T from './vendor/three.min.js';
 
-export const COLORS = ['#ff6b4a', '#ffc24b', '#2fd6a0', '#4c8dff', '#c77dff'];
-const BG = 0x0e0f16, GATES = 5, GATE_GAP = 11, FIRST_GATE = -8, CAM_Z = 10;
+export const COLORS = ['#dc917f', '#dbc08c', '#86bba8', '#7f9fce', '#ab95c9'];
+const BG = 0x10121b, GATES = 5, GATE_GAP = 11, FIRST_GATE = -8, CAM_Z = 10;
 
 const shared = /* glsl */`
 uniform float uTime, uGate, uMode, uPx, uFrom;
@@ -77,6 +77,24 @@ void main(){
   gl_FragColor = vec4(mix(vColor, vec3(1.), pulse*.55) * a * (1. + pulse*2.2), 1.);
 }`;
 
+const starVert = /* glsl */`
+uniform float uTime, uSize;
+attribute vec2 aStar; // size, twinkle seed
+varying float vGlow;
+void main(){
+  vec4 v = modelViewMatrix*vec4(position, 1.);
+  float d = max(-v.z, .1);
+  vGlow = (.55 + .45*sin(uTime*(.4 + aStar.y) + aStar.y*40.)) * smoothstep(1., 6., d) * (1. - smoothstep(30., 95., d));
+  gl_PointSize = max(uSize*aStar.x*(1. + 14./d), 1.);
+  gl_Position = projectionMatrix*v;
+}`;
+const starFrag = /* glsl */`
+varying float vGlow;
+void main(){
+  float r = length(gl_PointCoord - .5)*2.;
+  gl_FragColor = vec4(vec3(.82, .86, 1.) * pow(max(0., 1. - r), 1.8) * vGlow, 1.);
+}`;
+
 const pathAt = z => [Math.sin(z * .085) * 2.2, Math.cos(z * .07) * 1.1];
 const ease = (a, b, k) => a + (b - a) * k;
 
@@ -115,6 +133,22 @@ export function createFlow(canvas) {
   threads.frustumCulled = false;
   scene.add(threads);
 
+  const starPos = [], starData = [];
+  for (let i = 0; i < 900; i++) {
+    const a = hash(i + 2001) * 6.283, r = 5 + Math.sqrt(hash(i + 4001)) * 34;
+    starPos.push(Math.cos(a) * r, Math.sin(a) * r * .8, 6 - hash(i + 6001) * 118);
+    starData.push(1 + Math.pow(hash(i + 8001), 5) * 3, hash(i + 9001));
+  }
+  const starGeo = new T.BufferGeometry(), starU = { uTime: u.uTime, uSize: { value: 2 } };
+  starGeo.setAttribute('position', new T.BufferAttribute(new Float32Array(starPos), 3));
+  starGeo.setAttribute('aStar', new T.BufferAttribute(new Float32Array(starData), 2));
+  const stars = new T.Points(starGeo, new T.ShaderMaterial({
+    uniforms: starU, vertexShader: starVert, fragmentShader: starFrag,
+    blending: T.AdditiveBlending, transparent: true, depthTest: false, depthWrite: false,
+  }));
+  stars.frustumCulled = false;
+  scene.add(stars);
+
   const rings = new T.Group();
   const gates = Array.from({ length: GATES }, (_, i) => {
     const z = FIRST_GATE - i * GATE_GAP, [x, y] = pathAt(z), g = new T.Group();
@@ -140,6 +174,7 @@ export function createFlow(canvas) {
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     renderer.getDrawingBufferSize(u.uRes.value);
+    starU.uSize.value = 1.7 * ratio;
   }
 
   // state: { mode:'comb'|'tunnel', gate:0..1, step:0..4, time:seconds, dim, level, still }
@@ -156,6 +191,7 @@ export function createFlow(canvas) {
     u.uTime.value = s.time;
     u.uDim.value = wide && (tunnel || s.dim) ? .82 : 0;
     rings.visible = tunnel;
+    stars.rotation.z = s.time * .006;
     if (tunnel) {
       const z = FIRST_GATE + 7.2 - s.step * GATE_GAP, [x, y] = pathAt(z), [ax, ay] = pathAt(z - 9);
       u.uFrom.value = z + 2;
@@ -166,8 +202,8 @@ export function createFlow(canvas) {
       gates.forEach((g, i) => {
         const near = Math.max(0, 1 - Math.abs(i - s.step));
         g.scale.setScalar(1 + near * .04 * Math.sin(s.time * 1.6));
-        g.children[0].material.opacity = .35 + near * .65;
-        g.children[1].material.opacity = .06 + near * .2;
+        g.children[0].material.opacity = .22 + near * .5;
+        g.children[1].material.opacity = .04 + near * .1;
       });
     } else {
       camera.clearViewOffset();
@@ -179,7 +215,7 @@ export function createFlow(canvas) {
       u.uGate.value = (s.gate * 2 - 1) * hx;
       u.uLevel.value.set(hy * s.level, wide ? hy * (s.level * .45) : hy * s.level);
       u.uAmp.value.set(Math.min(hx * .42, 2.1), wide ? hy * .82 : hy * .36);
-      camera.position.set(drift.x * .22, drift.y * .12, CAM_Z);
+      camera.position.set(drift.x * .5, drift.y * .28, CAM_Z);
       camera.lookAt(0, 0, 0);
     }
     camera.updateProjectionMatrix();
