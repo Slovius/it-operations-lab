@@ -1,0 +1,352 @@
+[
+ {
+  "id": "open",
+  "start": 1.6,
+  "lines": [
+   {
+    "text": "Every company is being told the same thing.",
+    "t0": 1.6,
+    "t1": 3.791
+   },
+   {
+    "text": "Use AI.",
+    "t0": 4.141,
+    "t1": 4.973
+   }
+  ],
+  "end": 6.072
+ },
+ {
+  "id": "seven",
+  "start": 6.3725,
+  "lines": [
+   {
+    "text": "But in Singapore, seven in ten firms have not started.",
+    "t0": 6.372,
+    "t1": 9.503
+   }
+  ],
+  "end": 10.403
+ },
+ {
+  "id": "why",
+  "start": 10.602666666666666,
+  "lines": [
+   {
+    "text": "Not because they don't care.",
+    "t0": 10.603,
+    "t1": 11.904
+   },
+   {
+    "text": "Because it costs too much.",
+    "t0": 12.354,
+    "t1": 13.658
+   },
+   {
+    "text": "Because nobody in the company knows how.",
+    "t0": 14.008,
+    "t1": 16.157
+   },
+   {
+    "text": "Because smaller firms have no clear plan.",
+    "t0": 16.507,
+    "t1": 18.716
+   },
+   {
+    "text": "And larger firms struggle to connect it to the systems they already have.",
+    "t0": 19.066,
+    "t1": 23.178
+   }
+  ],
+  "end": 24.078
+ },
+ {
+  "id": "gap",
+  "start": 24.377625000000002,
+  "lines": [
+   {
+    "text": "Fewer than one in four small and medium firms use AI.",
+    "t0": 24.378,
+    "t1": 27.661
+   },
+   {
+    "text": "Among larger firms, it is seven in ten.",
+    "t0": 28.061,
+    "t1": 30.413
+   },
+   {
+    "text": "But using it, and making it work, are two different things.",
+    "t0": 30.863,
+    "t1": 33.862
+   }
+  ],
+  "end": 34.862
+ },
+ {
+  "id": "fear",
+  "start": 35.26175,
+  "lines": [
+   {
+    "text": "And then, there is the fear.",
+    "t0": 35.262,
+    "t1": 36.662
+   }
+  ],
+  "end": 37.662
+ },
+ {
+  "id": "m1",
+  "start": 37.761583333333334,
+  "lines": [
+   {
+    "text": "AI will take everyone's job.",
+    "t0": 37.762,
+    "t1": 39.487
+   },
+   {
+    "text": "The truth? Only about six in a hundred firms in Singapore cut staff after adopting it.",
+    "t0": 40.087,
+    "t1": 45.384
+   }
+  ],
+  "end": 46.284
+ },
+ {
+  "id": "m2",
+  "start": 46.383833333333335,
+  "lines": [
+   {
+    "text": "AI is always right.",
+    "t0": 46.384,
+    "t1": 47.73
+   },
+   {
+    "text": "The truth? It makes mistakes. That is why a person must always approve.",
+    "t0": 48.33,
+    "t1": 52.524
+   }
+  ],
+  "end": 53.424
+ },
+ {
+  "id": "m3",
+  "start": 53.524458333333335,
+  "lines": [
+   {
+    "text": "AI will leak our secrets.",
+    "t0": 53.524,
+    "t1": 55.062
+   },
+   {
+    "text": "It can, if it is set up badly. Set up well, it can run on your own computers, so your data stays with you.",
+    "t0": 55.662,
+    "t1": 61.798
+   }
+  ],
+  "end": 62.798
+ },
+ {
+  "id": "turn",
+  "start": 63.19841666666667,
+  "lines": [
+   {
+    "text": "Companies don't need more software.",
+    "t0": 63.198,
+    "t1": 64.959
+   },
+   {
+    "text": "They need someone to lead the change.",
+    "t0": 65.459,
+    "t1": 67.223
+   }
+  ],
+  "end": 68.823
+ },
+ {
+  "id": "sky",
+  "start": 69.42337499999998,
+  "lines": [
+   {
+    "text": "Meet Sky Tan.",
+    "t0": 69.423,
+    "t1": 70.472
+   },
+   {
+    "text": "More than ten years, keeping company technology running, and making it better.",
+    "t0": 71.472,
+    "t1": 75.602
+   },
+   {
+    "text": "A move to Microsoft 365, led for about eighty people.",
+    "t0": 76.102,
+    "t1": 80.408
+   },
+   {
+    "text": "Finance and operations systems, supported for about fifty.",
+    "t0": 80.908,
+    "t1": 84.441
+   },
+   {
+    "text": "Hire Sky, and you get the assurance.",
+    "t0": 85.241,
+    "t1": 87.349
+   }
+  ],
+  "end": 88.349
+ },
+ {
+  "id": "plan",
+  "start": 88.94941666666664,
+  "lines": [
+   {
+    "text": "It starts with a plan. Twelve months. Five steps.",
+    "t0": 88.949,
+    "t1": 91.777
+   },
+   {
+    "text": "Find the slow spot.",
+    "t0": 92.477,
+    "t1": 93.644
+   },
+   {
+    "text": "Tidy the information.",
+    "t0": 94.444,
+    "t1": 95.649
+   },
+   {
+    "text": "Let AI do the busywork, while people make the decisions.",
+    "t0": 96.449,
+    "t1": 99.652
+   },
+   {
+    "text": "Bring everyone along.",
+    "t0": 100.352,
+    "t1": 101.513
+   },
+   {
+    "text": "Then prove it, and grow.",
+    "t0": 102.313,
+    "t1": 103.531
+   }
+  ],
+  "end": 104.731
+ },
+ {
+  "id": "built",
+  "start": 105.13149999999997,
+  "lines": [
+   {
+    "text": "And Sky doesn't just recommend tools.",
+    "t0": 105.131,
+    "t1": 107.075
+   },
+   {
+    "text": "Sky builds them.",
+    "t0": 107.425,
+    "t1": 108.466
+   },
+   {
+    "text": "In-house systems that watch over company computers.",
+    "t0": 109.266,
+    "t1": 112.239
+   },
+   {
+    "text": "Problems are found and fixed from one place, so people get back to work.",
+    "t0": 112.639,
+    "t1": 116.611
+   },
+   {
+    "text": "Weak spots are easier to find, and close.",
+    "t0": 117.111,
+    "t1": 119.5
+   },
+   {
+    "text": "And the AI runs on the company's own machines.",
+    "t0": 120.0,
+    "t1": 122.753
+   }
+  ],
+  "end": 123.753
+ },
+ {
+  "id": "shield",
+  "start": 124.25308333333331,
+  "lines": [
+   {
+    "text": "Because today, attackers use AI too.",
+    "t0": 124.253,
+    "t1": 126.594
+   },
+   {
+    "text": "So the defence has to be just as smart.",
+    "t0": 127.294,
+    "t1": 129.403
+   },
+   {
+    "text": "AI learns what normal looks like, on every computer.",
+    "t0": 130.103,
+    "t1": 133.266
+   },
+   {
+    "text": "When something acts strangely, it can cut that machine off, before the attack spreads.",
+    "t0": 133.766,
+    "t1": 138.32
+   },
+   {
+    "text": "And if someone copies thousands of customer files at two in the morning, it raises the alarm.",
+    "t0": 139.02,
+    "t1": 144.268
+   }
+  ],
+  "end": 145.368
+ },
+ {
+  "id": "save",
+  "start": 145.86824999999993,
+  "lines": [
+   {
+    "text": "Done right, the savings are real.",
+    "t0": 145.868,
+    "t1": 147.636
+   },
+   {
+    "text": "One Singapore company now saves eight hundred and fifty hours of staff time, every month.",
+    "t0": 148.336,
+    "t1": 153.44
+   },
+   {
+    "text": "With a two hundred and fifty-seven percent return, in the first year.",
+    "t0": 154.04,
+    "t1": 157.635
+   },
+   {
+    "text": "And worldwide, for companies that use AI widely in security, a data breach costs nearly two million US dollars less, on average.",
+    "t0": 158.335,
+    "t1": 167.049
+   }
+  ],
+  "end": 168.249
+ },
+ {
+  "id": "end",
+  "start": 168.84870833333324,
+  "lines": [
+   {
+    "text": "Start small. Prove it. Then grow.",
+    "t0": 168.849,
+    "t1": 170.73
+   },
+   {
+    "text": "Flow Plan. A corporate plan, and AI transition roadmap.",
+    "t0": 171.73,
+    "t1": 175.339
+   },
+   {
+    "text": "For your consideration.",
+    "t0": 176.639,
+    "t1": 177.927
+   }
+  ],
+  "end": 182.927
+ }
+]

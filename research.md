@@ -55,3 +55,5 @@ Run a read-only pilot with an accountable business owner, controlled access, a m
 - **IBM Cost of a Data Breach Report 2026:** extensive use of AI and automation in security was associated with US$1.93 million lower breach cost; one in four malicious breaches were AI-enabled. Global figures, not Singapore. [Report](https://www.ibm.com/reports/data-breach).
 - **Nanyang Inc, IMDA factsheet:** 850 man-hours saved a month and 257% ROI in the first year. [Factsheet](https://www.imda.gov.sg/-/media/imda/files/news-and-events/media-room/media-releases/2025/10/fs-sgde-report-2025.pdf#page=2).
 - The savings calculator is arithmetic on the viewer's own inputs, before tool costs. It is not a forecast.
+
+The film uses the MOM, IMDA, Nanyang Inc and IBM figures above. It does not use the SBF figure, the "one in four breaches" figure or the calculator, which belonged to the earlier web version.

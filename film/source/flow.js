@@ -2,7 +2,7 @@
 // "comb"   : strands right of the gate are tangled, strands left of it run in clean lanes.
 // "tunnel" : the camera rides the strands through five gates; each gate removes some tangle.
 // "shield" : the strands wrap into a sphere that stops incoming sparks before they reach the core.
-import * as T from './vendor/three.min.js';
+import * as T from './three/three.module.js';
 
 export const COLORS = ['#dc917f', '#dbc08c', '#86bba8', '#7f9fce', '#ab95c9'];
 const BG = 0x10121b, GATES = 5, GATE_GAP = 11, FIRST_GATE = -8, CAM_Z = 10;
@@ -117,7 +117,7 @@ void main(){
   vHit = hit;
   vGlow = smoothstep(0., .25, k) * (1. - smoothstep(.82, 1., k));
   vec4 v = modelViewMatrix*vec4(position*r, 1.);
-  gl_PointSize = uSize*(7. + hit*(k - .8)*90.);
+  gl_PointSize = uSize*(9. + hit*(k - .8)*90.);
   gl_Position = projectionMatrix*v;
 }`;
 const sparkFrag = /* glsl */`
@@ -237,12 +237,13 @@ export function createFlow(canvas) {
     camera.fov = tunnel ? (wide ? 58 : 82) : shield ? (wide ? 42 : 62) : 35;
     camera.aspect = w / h;
     const tan = Math.tan(camera.fov * Math.PI / 360);
-    u.uPx.value = tan * 2 / h;
+    u.uPx.value = tan * 2 / h; const cam = s.cam || {}, shift = s.shift ?? -.23;
+    u.uColors.value.forEach((v, i) => v.copy(hex(COLORS[i])).lerp(hex('#d8705f'), (s.tint || 0) * .8));
     u.uMode.value = tunnel ? 1 : shield ? 2 : 0;
     u.uVeil.value = s.veil ?? 1;
     guard.visible = shield;
     u.uTime.value = s.time;
-    u.uDim.value = wide && (tunnel || shield || s.dim) ? .82 : 0;
+    u.uDim.value = s.dim ?? 0;
     rings.visible = tunnel;
     stars.rotation.z = s.time * .006;
     if (tunnel) {
@@ -251,7 +252,7 @@ export function createFlow(canvas) {
       u.uInk.value = .5;
       camera.position.set(x + drift.x * .35, y + drift.y * .25, z);
       camera.lookAt(ax, ay, z - 9);
-      camera.setViewOffset(w, h, wide ? -w * .23 : 0, wide ? 0 : h * .2, w, h);
+      camera.setViewOffset(w, h, w * shift, wide ? 0 : h * .2, w, h);
       gates.forEach((g, i) => {
         const near = Math.max(0, 1 - Math.abs(i - s.step));
         g.scale.setScalar(1 + near * .04 * Math.sin(s.time * 1.6));
@@ -261,7 +262,7 @@ export function createFlow(canvas) {
     } else if (shield) {
       camera.position.set(drift.x * .8, drift.y * .5, 8.4 - s.step * .55);
       camera.lookAt(0, 0, 0);
-      camera.setViewOffset(w, h, wide ? -w * .23 : 0, wide ? 0 : h * .22, w, h);
+      camera.setViewOffset(w, h, w * shift, wide ? 0 : h * .22, w, h);
       core.rotation.set(s.time * .1, s.time * .16, 0);
       u.uInk.value = .4;
     } else {
@@ -277,6 +278,7 @@ export function createFlow(canvas) {
       camera.position.set(drift.x * .5, drift.y * .28, CAM_Z);
       camera.lookAt(0, 0, 0);
     }
+    camera.position.x += cam.x || 0; camera.position.y += cam.y || 0; camera.position.z += cam.z || 0; camera.rotateZ(cam.roll || 0);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   }

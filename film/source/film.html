@@ -1,0 +1,132 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(../../assets/mona-sans.woff2);font-weight:200 900;font-stretch:75% 125%}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#10121b;color:#fff;font-family:M;--c0:#dc917f;--c1:#dbc08c;--c2:#86bba8;--c3:#7f9fce;--c4:#ab95c9}
+canvas{position:absolute;inset:0;width:1920px;height:1080px}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#0a0b1199 100%)}
+.shade{position:absolute;inset:0}
+.b{position:absolute;display:flex;flex-direction:column;visibility:hidden}
+.c{inset:0;align-items:center;justify-content:center;text-align:center}
+.l{left:130px;top:0;bottom:0;width:900px;justify-content:center;align-items:flex-start}
+.d{left:130px;right:130px;bottom:110px;align-items:flex-start}
+.t{left:0;right:0;top:120px;align-items:center;text-align:center}
+.s{left:130px;bottom:52px}
+.w{display:inline-block;white-space:pre;will-change:transform}
+.r{position:relative}
+.xl{font-size:230px;font-weight:640;font-stretch:114%;letter-spacing:-.055em;line-height:1}
+.xm{font-size:168px;font-weight:620;font-stretch:112%;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.dt{position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center;gap:7px}.dt i{width:9px;height:42px;border-radius:5px;background:#ffffff24;transform-origin:bottom}
+.lg{font-size:128px;font-weight:600;font-stretch:112%;letter-spacing:-.045em;line-height:1.02}
+.ml{font-size:104px;font-weight:600;font-stretch:110%;letter-spacing:-.042em;line-height:1.04}
+.md{font-size:64px;font-weight:540;letter-spacing:-.028em;line-height:1.16}
+.sm{font-size:42px;font-weight:440;letter-spacing:-.015em;line-height:1.3;color:#dcdeea}
+.src{font-size:25px;color:#b9bccb;font-weight:440}
+.g{margin-top:36px}.g2{margin-top:18px}
+.k{position:absolute;left:-1%;width:102%;top:56%;height:9px;border-radius:5px;background:var(--c0);transform-origin:left}
+</style><canvas id="f"></canvas><canvas id="wd" width="1920" height="1080"></canvas><div class="shade" id="sh"></div><div class="vig"></div><div id="tx"></div><div id="bl" style="position:absolute;inset:0;background:#0a0b11"></div>
+<script type="module">
+import { createFlow } from './flow.js'; import { createWorld } from './world.js';
+const cues = await (await fetch('cues.json')).json(), Q = Object.fromEntries(cues.map(c => [c.id, c]));
+const a = (id, i = 0) => Q[id].lines[i].t0, z = (id, i = 0) => Q[id].lines[i].t1, S = id => Q[id].start, END = cues.at(-1).end;
+const cl = x => Math.max(0, Math.min(1, x)), out = x => 1 - Math.pow(1 - cl(x), 4), io = x => { x = cl(x); return x * x * x * (x * (x * 6 - 15) + 10); }, pr = (t, p, q) => cl((t - p) / (q - p)), mix = (p, q, k) => p + (q - p) * k;
+await document.fonts.load('600 100px M'); await document.fonts.ready;
+const flow = createFlow(document.getElementById('f')); flow.resize(); const world = createWorld(document.getElementById('wd'));
+const F = document.getElementById('f'), W = document.getElementById('wd'), SH = document.getElementById('sh'), BL = document.getElementById('bl');
+
+/* ---- words ---- */
+const B = [], D = [];
+function put(t0, t1, pos, rows, o = {}) {
+  const el = document.createElement('div'); el.className = 'b ' + pos; const rs = rows.map(([cls, text, r = {}]) => {
+    const d = document.createElement('div'); d.className = 'r ' + cls; if (r.col) d.style.color = r.col;
+    const ws = r.count ? [text] : text.split(/(?<= )/); const sp = ws.map(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; d.append(s); return s; });
+    let k; if (r.strike) { k = document.createElement('div'); k.className = 'k'; d.append(k); }
+    el.append(d); return { d, sp, k, r, at: r.at ?? t0 }; });
+  document.getElementById('tx').append(el); B.push({ el, rs, t0, t1, o });
+}
+function dots(t0, t1, n, col) { const el = document.createElement('div'); el.className = 'b dt'; el.style.flexDirection = 'row'; const is = Array.from({ length: 100 }, () => el.appendChild(document.createElement('i'))); document.getElementById('tx').append(el);
+  D.push({ el, is, t0, t1, n, col }); }
+const src = (t0, t1, x) => put(t0, t1, 's', [['src', x]]);
+const c0 = 'var(--c0)', c1 = 'var(--c1)', c2 = 'var(--c2)', c3 = 'var(--c3)', c4 = 'var(--c4)';
+put(a('open'), a('open', 1) - .1, 'c', [['ml', 'Every company is being'], ['ml', 'told the same thing.', { at: a('open') + .7 }]]);
+put(a('open', 1), a('seven') - .35, 'c', [['xl', 'Use AI.']]);
+put(a('seven') + .7, a('why') - .1, 'd', [['lg', '7 in 10 firms'], ['lg', 'have not started.', { at: a('seven') + 1.8, col: '#b9bccb' }]]);
+src(a('seven') + 1.2, a('why') - .1, 'Singapore. Ministry of Manpower, 2026');
+put(a('why'), a('why', 1) - .1, 'c', [['ml', 'Not because they don’t care.']]);
+[['45%', 'It costs too much.', 'All firms', c0], ['42%', 'Nobody in the company knows how.', 'All firms', c1], ['32%', 'No clear plan for AI.', 'Smaller firms', c2], ['56%', 'Hard to connect to their systems.', 'Larger firms', c3]].forEach(([n, x, who, col], i) => {
+  const t0 = a('why', i + 1), t1 = i < 3 ? a('why', i + 2) - .08 : S('gap') - .25; dots(t0, t1, +n.slice(0, 2), col); put(t0, t1, 'c', [['xl', n, { col, count: [0, +n.slice(0, 2), '', '%', .7] }], ['md g2', x, { at: t0 + .15 }], ['sm g2', who, { at: t0 + .35, col: '#b9bccb' }]]); });
+src(a('why', 1), S('gap') - .25, 'Share of firms in Singapore naming each problem. Ministry of Manpower, 2026');
+put(a('gap') + .2, a('gap', 1) - .1, 'd', [['lg', '23 in 100', { col: c0 }], ['md g2', 'small and medium firms use AI', { at: a('gap') + .6 }]]);
+put(a('gap', 1), a('gap', 2) - .1, 'd', [['lg', '70 in 100', { col: c3 }], ['md g2', 'larger firms use AI', { at: a('gap', 1) + .4 }]]);
+src(a('gap') + .6, a('gap', 2) - .1, 'Singapore, 2025. IMDA, Singapore Digital Economy Report 2026');
+put(a('gap', 2), S('fear') - .45, 'd', [['ml', 'Using it.'], ['ml', 'Making it work.', { at: a('gap', 2) + 1 }], ['ml', 'Two different things.', { at: a('gap', 2) + 2.2, col: '#b9bccb' }]]);
+put(a('fear'), S('m1') - .2, 'c', [['lg', 'Then there is the fear.']]);
+const my = (id, m, tr, s, next) => { put(a(id), next - .2, 'c', [['ml', m, { strike: a(id, 1), col: '#fff' }], ...tr.map(([x, d], i) => ['md ' + (i ? '' : 'g'), x, { at: a(id, 1) + d }])]); if (s) src(a(id, 1) + 1, next - .2, s); };
+dots(a('m1', 1) + .9, S('m2') - .2, 6, c0);
+my('m1', 'AI will take everyone’s job.', [['Only about 6 in 100 firms cut staff', .9], ['after adopting it.', 2.4]], 'Singapore. Ministry of Manpower, 2026', S('m2'));
+my('m2', 'AI is always right.', [['It makes mistakes.', .8], ['A person must always approve.', 2.3]], '', S('m3'));
+my('m3', 'AI will leak our secrets.', [['Only if it is set up badly.', .2], ['Set up well, your data stays with you.', 2.6]], '', S('turn'));
+put(a('turn'), a('turn', 1) - .1, 'c', [['ml', 'Companies don’t need'], ['ml', 'more software.', { at: a('turn') + .8 }]]);
+put(a('turn', 1), S('sky') - .5, 't', [['lg', 'They need someone'], ['lg', 'to lead the change.', { at: a('turn', 1) + .75 }]]);
+put(a('sky') + .25, a('sky', 1) - .1, 't', [['xl', 'Sky Tan'], ['sm g', 'Tan Kian Boon', { at: a('sky') + .8 }]]);
+[['10+ years', 'keeping company technology running'], ['80 people', 'moved to Microsoft 365, about'], ['50 people', 'supported on finance and operations systems']].forEach(([n, x], i) => put(a('sky', i + 1), a('sky', i + 2) - .1, 't', [['xm', (i ? 'About ' : '') + n], ['md g', i === 1 ? 'moved to Microsoft 365' : x, { at: a('sky', i + 1) + .7 }]]));
+put(a('sky', 4), S('plan') - .5, 't', [['lg', 'Hire Sky, and you'], ['lg', 'get the assurance.', { at: a('sky', 4) + .8 }]]);
+put(a('plan') + .3, a('plan', 1) - .1, 'l', [['lg', 'The plan.'], ['md g', '12 months.', { at: a('plan') + 1.4 }], ['md', '5 steps.', { at: a('plan') + 2.3 }]]);
+[['Month 1', ['Find the', 'slow spot.']], ['Month 2', ['Tidy the', 'information.']], ['Months 3 to 4', ['Let AI do', 'the busywork.']], ['Months 5 to 6', ['Bring everyone', 'along.']], ['Months 7 to 12', ['Prove it,', 'then grow.']]].forEach(([m, x], i) => put(a('plan', i + 1), (i < 4 ? a('plan', i + 2) - .1 : S('built') - .5), 'l', [['md', m, { col: `var(--c${i})` }], ['ml g2', x[0], { at: a('plan', i + 1) + .1 }], ['ml', x[1], { at: a('plan', i + 1) + .3 }]]));
+put(a('built'), a('built', 1) - .1, 't', [['ml', 'Sky doesn’t just recommend tools.']]);
+put(a('built', 1), a('built', 2) - .15, 't', [['xl', 'Sky builds them.']]);
+put(a('built', 2), a('built', 3) - .1, 't', [['ml', 'In-house systems that watch'], ['ml', 'over every computer.', { at: a('built', 2) + 1.1 }]]);
+put(a('built', 3), a('built', 4) - .1, 't', [['ml', 'Problems found.'], ['ml', 'Fixed from one place.', { at: a('built', 3) + 1.2, col: c2 }]]);
+put(a('built', 4), a('built', 5) - .1, 't', [['ml', 'Weak spots closed.']]);
+put(a('built', 5), S('shield') - .5, 't', [['ml', 'AI on the company’s'], ['ml', 'own machines.', { at: a('built', 5) + .9 }]]);
+put(a('shield'), a('shield', 1) - .1, 'l', [['ml', 'Attackers'], ['ml', 'use AI too.', { at: a('shield') + .9, col: c0 }]]);
+put(a('shield', 1), a('shield', 2) - .1, 'l', [['ml', 'So the defence'], ['ml', 'must be as smart.', { at: a('shield', 1) + .7 }]]);
+put(a('shield', 2), a('shield', 3) - .1, 'l', [['ml', 'It learns what'], ['ml', 'normal looks like.', { at: a('shield', 2) + .6, col: c3 }]]);
+put(a('shield', 3), a('shield', 4) - .1, 'l', [['ml', 'Strange?'], ['ml', 'Cut off.', { at: a('shield', 3) + 1.9, col: c2 }], ['md g', 'Before the attack spreads.', { at: a('shield', 3) + 3.2 }]]);
+put(a('shield', 4), S('save') - .5, 'l', [['xm', '2:00 am'], ['md g', 'Customer files being copied.', { at: a('shield', 4) + .8 }], ['ml g', 'Alarm raised.', { at: z('shield', 4) - 1, col: c0 }]]);
+put(a('save'), a('save', 1) - .1, 'l', [['ml', 'Done right,'], ['ml', 'the savings', { at: a('save') + .7 }], ['ml', 'are real.', { at: a('save') + 1 }]]);
+put(a('save', 1), a('save', 2) - .1, 'l', [['xl', '850', { count: [0, 850, '', '', 2.6] }], ['md g2', 'staff hours saved.', { at: a('save', 1) + 1.6 }], ['md', 'Every month.', { at: z('save', 1) - 1 }]]);
+put(a('save', 2), a('save', 3) - .1, 'l', [['xl', '257%', { count: [0, 257, '', '%', 1.8] }], ['md g2', 'return in the first year.', { at: a('save', 2) + 1.6 }]]);
+src(a('save', 1) + .5, a('save', 3) - .1, 'Nanyang Inc, Singapore. IMDA factsheet, 2025');
+put(a('save', 3), S('end') - .5, 'l', [['xm', 'US$1.9m', { at: a('save', 3) + .4 }], ['md g2', 'lower cost per data breach,', { at: a('save', 3) + 2.4 }], ['md', 'when security uses AI widely.', { at: a('save', 3) + 3 }]]);
+src(a('save', 3) + .5, S('end') - .5, 'Worldwide average. IBM, Cost of a Data Breach Report 2026');
+{ const t = a('end'), d = z('end') - t; put(t, a('end', 1) - .3, 't', [['ml', 'Start small.'], ['ml', 'Prove it.', { at: t + d * .38 }], ['ml', 'Then grow.', { at: t + d * .66 }]]); }
+put(a('end', 1), a('end', 2) - .35, 't', [['xl', 'Flow Plan'], ['md g', 'My Corporate Plan and AI Transition Roadmap', { at: a('end', 1) + 1 }]]);
+put(a('end', 2), END, 't', [['lg', 'For your consideration.']], { fade: 1.6, pad: 90 });
+
+/* ---- shots: [start, end, fade in, fade out, draw] ---- */
+const P = (i) => a('plan', i), planStep = t => { let s = -.55 + .55 * io(pr(t, a('plan'), P(1) + .4)); for (let i = 2; i <= 5; i++) s += io(pr(t, P(i) - .9, P(i) + .7)); return s + .25 * pr(t, P(5) + .7, S('built')); };
+const shots = [
+  [0, S('seven') - .25, 1.5, .5, (t, k) => ({ f: { mode: 'comb', gate: -.6, level: 0, veil: .55 + .5 * io(pr(t, a('open', 1) - .3, a('open', 1) + .5)), cam: { z: mix(-7.2, 1, out(pr(t, 0, a('open', 1)))) - io(pr(t, a('open', 1), S('seven'))) * 3, roll: .25 - k * .35 } } })],
+  [S('seven') - .25, S('why') - .1, .5, .4, (t, k) => ({ dark: 'd', w: { kind: 'city', p: pr(t, S('seven'), S('seven') + 2.6), eye: [mix(-15, -6, k), mix(7.2, 9.6, k), mix(25, 22, k)], look: [mix(-1.5, 0, k), 2.6, 0], fov: 34 } })],
+  [S('why') - .1, S('gap') - .2, .6, .4, (t, k) => ({ f: { mode: 'comb', gate: -.6, level: 0, veil: .5, cam: { z: -2 - k * 2.5, x: mix(-1.5, 1.5, k), roll: -.1 + k * .2 } } })],
+  [S('gap') - .2, S('fear') - .3, .5, .5, (t) => { const p = io(pr(t, a('gap', 1) - 1, a('gap', 1) + .8)), q = io(pr(t, a('gap', 2) - .8, a('gap', 2) + 1.6)), d = pr(t, S('gap'), S('fear')); const x = mix(mix(-11.5, 11.5, p), 0, q); return { dark: 'd', w: { kind: 'pair', p: pr(t, S('gap') - .2, a('gap', 1) + 1.6), eye: [x - 7 + d * 5, mix(mix(6.5, 9.5, p), 13, q), mix(mix(19, 25, p), 42, q)], look: [x, mix(mix(-1, 1.6, p), 1, q), 0], fov: 34 } }; }],
+  [S('fear') - .3, S('sky') - .3, .8, .7, (t) => { const r = pr(t, S('fear'), S('turn')), sw = io(pr(t, a('turn', 1) - .4, a('turn', 1) + 2.6)); const g = -.6 + sw * 1.85; return { f: { mode: 'comb', gate: g, level: -.5 * sw, tint: 1 - io(pr(t, a('m1', 1), a('m3', 1) + 1.5)), veil: mix(mix(1, .5, pr(t, a('fear', 0) + 1.3, S('m1'))), 1, sw), cam: { z: mix(-6 + r * 3.6, 0, sw), roll: mix(.3 - r * .45, 0, sw) } } }; }],
+  [S('sky') - .3, S('plan') - .3, .8, .7, (t, k) => ({ f: { mode: 'comb', gate: 1.25, level: -.52, veil: 1, cam: { z: -k * 1.4, x: mix(-.8, .8, k) } } })],
+  [S('plan') - .3, S('built') - .3, .8, .6, (t) => ({ dark: 'l', f: { mode: 'tunnel', step: planStep(t), shift: -.2, dim: .5, cam: { roll: Math.sin(t * .3) * .06 } } })],
+  [S('built') - .3, S('shield') - .3, .7, .6, (t) => { const f = io(pr(t, a('built', 3) - .6, a('built', 3) + 1.4)), g = io(pr(t, a('built', 4) - .5, a('built', 4) + 2.2)), d = pr(t, S('built'), S('shield')); const wv = t < a('built', 3) ? -9 + ((t - S('built') + 1.5) % 4.2) / 4.2 * 40 : t < a('built', 4) - .4 ? -20 : -9 + ((t - a('built', 4) + .4) % 4) / 4 * 40; const ox = 3.7, oz = -6.3;
+    return { dark: 't', w: { kind: 'office', wave: wv, odd: pr(t, a('built', 3) - .7, a('built', 3) - .2) + pr(t, a('built', 3) + 1.2, a('built', 3) + 1.9), eye: [mix(mix(mix(-4, 1, d), ox - .5, f), mix(-1, 2, d), g), mix(mix(3.7, 3.2, f), 5, g), mix(mix(mix(9.5, 7, d), oz + 6.4, f), 9, g)], look: [mix(mix(0, ox, f), 0, g), mix(mix(2.6, 2.5, f), 3.6, g), mix(mix(-8, oz, f), -8, g)], fov: 42 } }; }],
+  [S('shield') - .3, S('save') - .3, .8, .6, (t, k) => { const al = pr(t, z('shield', 4) - 1.1, z('shield', 4) - .6) * (1 - .35 * pr(t, z('shield', 4), S('save'))); return { dark: 'l', f: { mode: 'shield', step: k * 2 - .6, shift: -.23, tint: Math.max(1 - io(pr(t, a('shield', 1), a('shield', 2))), al * (.75 + .25 * Math.sin(t * 9))) } }; }],
+  [S('save') - .3, S('end') - .3, .8, .7, (t, k) => { const seq = t < a('save', 2) - .5 ? ['cloud', 'clock', pr(t, a('save') + .4, a('save', 1) + 1.6)] : t < a('save', 3) - .4 ? ['clock', 'rise', pr(t, a('save', 2) - .5, a('save', 2) + 1.4)] : ['rise', 'lock', pr(t, a('save', 3) - .4, a('save', 3) + 1.6)]; const y = Math.sin(t * .35) * 1.6; return { dark: t < a('save', 1) ? 'l' : '', w: { kind: 'points', from: seq[0], to: seq[1], p: seq[2], eye: [y, .3, 9.4 - k * .8], look: [0, 0, 0], shift: -.2, fov: 36 } }; }],
+  [S('end') - .3, END + .2, .8, .1, (t) => { const k = pr(t, S('end'), END); return { f: { mode: 'comb', gate: 1.25, level: -.52, veil: 1, cam: { z: -1.6 + k * 1.8, x: -.6 + k * .9 } } }; }],
+];
+const DK = { d: 'linear-gradient(transparent 45%,#10121bcc 78%,#10121bf2)', l: 'linear-gradient(90deg,#10121bd9 22%,transparent 62%)', t: 'linear-gradient(#10121bf2,#10121bb3 30%,transparent 55%)' };
+window.DUR = END; window.CUTS = shots.map(s => s[0]);
+window.seek = t => {
+  const i = Math.max(0, shots.findIndex(s => t >= s[0] && t < s[1])), [p, q, fi, fo, fn] = shots[i], v = fn(t, pr(t, p, q)), o = Math.min(io((t - p) / fi), io((q - t) / fo));
+  F.style.visibility = v.f ? 'visible' : 'hidden'; W.style.visibility = v.w ? 'visible' : 'hidden';
+  if (v.f) flow.render({ level: 0, still: true, time: t + 20, ...v.f }); else world.render({ time: t, ...v.w });
+  F.style.opacity = W.style.opacity = o; SH.style.background = DK[v.dark] || 'none';
+  BL.style.opacity = Math.max(1 - pr(t, 0, .8), io(pr(t, END - 1.8, END - .3)));
+  for (const b of D) { const on = t >= b.t0 && t < b.t1; b.el.style.visibility = on ? 'visible' : 'hidden'; if (!on) continue; b.el.style.opacity = io((b.t1 - t) / .28) * out((t - b.t0) / .5); b.is.forEach((s, n) => { const k = n < b.n ? out((t - b.t0 - n * .012) / .5) : 0; s.style.background = k > .02 ? b.col : '#ffffff24'; s.style.transform = `scaleY(${1 + k * .5})`; }); }
+  for (const b of B) {
+    const on = t >= b.t0 - .05 && t < b.t1; b.el.style.visibility = on ? 'visible' : 'hidden'; if (!on) continue;
+    const x = io((b.t1 - t) / (b.o.fade || .28)); b.el.style.opacity = x;
+    b.el.style.transform = `translateY(${(1 - x) * -14 + (b.o.pad || 0)}px) scale(${1 + .022 * pr(t, b.t0, b.t1)})`; b.el.style.transformOrigin = /c|t/.test(b.el.className.slice(2)) ? '50% 50%' : '0 50%';
+    for (const r of b.rs) {
+      r.sp.forEach((s, n) => { const e = out((t - r.at - n * .055) / .75); s.style.opacity = cl(e * 1.25); s.style.transform = `translateY(${(1 - e) * 46}px)`; });
+      if (r.r.count) { const [f, to, a1, b1, d] = r.r.count; r.sp[0].textContent = a1 + Math.round(mix(f, to, out((t - r.at) / d))) + b1; }
+      if (r.k) { const e = io((t - r.r.strike) / .55); r.k.style.transform = `scaleX(${e})`; r.d.style.opacity = 1 - .45 * e; }
+    }
+  }
+};
+seek(0); window.READY = true;
+</script>
