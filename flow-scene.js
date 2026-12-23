@@ -1,0 +1,199 @@
+// The threads behind Flow Plan. Every strand is a piece of work; its colour is a department.
+// "comb"   : strands right of the gate are tangled, strands left of it run in clean lanes.
+// "tunnel" : the camera rides the strands through five gates; each gate removes some tangle.
+import * as T from './vendor/three.min.js';
+
+export const COLORS = ['#ff6b4a', '#ffc24b', '#2fd6a0', '#4c8dff', '#c77dff'];
+const BG = 0x0e0f16, GATES = 5, GATE_GAP = 11, FIRST_GATE = -8, CAM_Z = 10;
+
+const shared = /* glsl */`
+uniform float uTime, uGate, uMode, uPx, uFrom;
+uniform vec2 uHalf, uLevel, uAmp;
+uniform vec3 uColors[5];
+attribute vec4 aStrand; // department, lane (-.5...5), two random seeds
+varying float vSide, vT, vMess, vSeed, vFade, vShift;
+varying vec3 vColor;
+
+float wob(float t, float f, float p){ return sin(t*f + p) * .62 + sin(t*(f*1.73 + 1.1) - p*1.7) * .38; }
+
+vec2 path(float z){ return vec2(sin(z*.085)*2.2, cos(z*.07)*1.1); }
+
+vec4 comb(float t){
+  float x = (t*2. - 1.) * uHalf.x * 1.15;
+  float m = smoothstep(uGate, uGate + uHalf.x*.95, x);
+  float d = aStrand.x, a = aStrand.z*6.283, b = aStrand.w*6.283, s = uTime*.16;
+  float lane = (2. - d)*.36 + aStrand.y*.25;
+  float y = uLevel.x + lane + sin(x*.55 - uTime*.3 + d*.3)*.15;
+  vec3 knot = vec3(
+    wob(t, 11. + aStrand.z*13., a + s)*uAmp.x,
+    uLevel.y + wob(t, 10. + aStrand.w*15., b - s)*uAmp.y,
+    wob(t, 9. + aStrand.z*9., a*1.3 + s)*1.5);
+  return vec4(x + knot.x*m, mix(y, knot.y, m), knot.z*m, m);
+}
+
+vec4 tunnel(float t){
+  float z = uFrom - t*58.; // only the stretch ahead of the camera is drawn
+  float m = 1.;
+  for(int i=0;i<${GATES};i++) m -= ${(1 / GATES).toFixed(3)} * smoothstep(0., 3., ${(FIRST_GATE + 5).toFixed(1)} - float(i)*${GATE_GAP.toFixed(1)} - z);
+  float ang = (aStrand.x + aStrand.y*.82 + .5)/5.*6.283 + z*.035;
+  float a = aStrand.z*6.283, b = aStrand.w*6.283, s = uTime*.2;
+  float r = 2.15 + m*wob(z, .5 + aStrand.z*.55, a + s)*1.1;
+  ang += m*wob(z, .4 + aStrand.w*.5, b - s)*.95;
+  return vec4(path(z) + vec2(cos(ang), sin(ang))*r, z, m);
+}
+
+vec4 strand(float t){ return uMode < .5 ? comb(t) : tunnel(t); }
+
+void main(){
+  float t = position.x, e = .0022;
+  vec4 p = strand(t);
+  vec3 v = (modelViewMatrix*vec4(p.xyz, 1.)).xyz;
+  vec3 n = (modelViewMatrix*vec4(strand(t + e).xyz, 1.)).xyz;
+  vec3 side = cross(n - v, v);
+  side /= max(length(side), 1e-5);
+  float dist = max(-v.z, .01);
+  float px = uMode < .5 ? 1.15 : 1.5;
+  v += side * position.y * px * dist * uPx;
+  vSide = position.y; vT = t; vMess = p.w; vSeed = aStrand.z; vShift = uMode < .5 ? 0. : -uFrom*4./58.;
+  vColor = uColors[int(aStrand.x + .5)];
+  vFade = uMode < .5 ? 1. : exp(-dist*.05) * smoothstep(.4, 2.6, dist) * 1.25;
+  gl_Position = projectionMatrix*vec4(v, 1.);
+}`;
+
+const frag = /* glsl */`
+uniform float uTime, uMode, uDim, uInk;
+uniform vec2 uRes;
+varying float vSide, vT, vMess, vSeed, vFade, vShift;
+varying vec3 vColor;
+void main(){
+  float edge = 1. - vSide*vSide;
+  float phase = fract(vT*(uMode < .5 ? 1.6 : 4.) + vShift - uTime*.22 + vSeed*7.);
+  float pulse = pow(phase, 22.) * (1. - vMess);
+  float a = mix(uInk, .27, vMess) * edge * vFade;
+  // Keep the threads quiet underneath the headline.
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float quiet = uMode < .5 ? smoothstep(.62, .42, uv.x) * smoothstep(.3, .44, uv.y) : smoothstep(.56, .36, uv.x);
+  a *= 1. - uDim * quiet;
+  gl_FragColor = vec4(mix(vColor, vec3(1.), pulse*.55) * a * (1. + pulse*2.2), 1.);
+}`;
+
+const pathAt = z => [Math.sin(z * .085) * 2.2, Math.cos(z * .07) * 1.1];
+const ease = (a, b, k) => a + (b - a) * k;
+
+export function createFlow(canvas) {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setClearColor(BG, 1);
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(35, 1, .1, 120);
+
+  const SEG = 300, perDept = Math.min(innerWidth, innerHeight) < 600 ? 34 : 42;
+  const geo = new T.InstancedBufferGeometry(), pos = [], idx = [], inst = [];
+  for (let i = 0; i <= SEG; i++) {
+    pos.push(i / SEG, -1, 0, i / SEG, 1, 0);
+    if (i < SEG) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  }
+  // Interleave departments so dropping instances on slow machines thins every colour evenly.
+  const golden = .61803398875, hash = n => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
+  for (let l = 0; l < perDept; l++) for (let d = 0; d < 5; d++) {
+    const lane = (l * golden) % 1 - .5;
+    inst.push(d, lane, hash(l * 5 + d + 1), hash(l * 5 + d + 501));
+  }
+  geo.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3));
+  geo.setAttribute('aStrand', new T.InstancedBufferAttribute(new Float32Array(inst), 4));
+  geo.setIndex(idx);
+  geo.instanceCount = perDept * 5;
+
+  const hex = c => new T.Vector3(...[1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255));
+  const u = {
+    uTime: { value: 0 }, uGate: { value: 0 }, uMode: { value: 0 }, uPx: { value: .001 }, uFrom: { value: 0 }, uInk: { value: .5 }, uDim: { value: 0 },
+    uHalf: { value: new T.Vector2(5, 3) }, uLevel: { value: new T.Vector2() }, uAmp: { value: new T.Vector2() },
+    uRes: { value: new T.Vector2(1, 1) }, uColors: { value: COLORS.map(hex) },
+  };
+  const threads = new T.Mesh(geo, new T.ShaderMaterial({
+    uniforms: u, vertexShader: shared, fragmentShader: frag, side: T.DoubleSide,
+    blending: T.AdditiveBlending, transparent: true, depthTest: false, depthWrite: false,
+  }));
+  threads.frustumCulled = false;
+  scene.add(threads);
+
+  const rings = new T.Group();
+  const gates = Array.from({ length: GATES }, (_, i) => {
+    const z = FIRST_GATE - i * GATE_GAP, [x, y] = pathAt(z), g = new T.Group();
+    const mat = r => new T.MeshBasicMaterial({ color: new T.Color(COLORS[i]), transparent: true, opacity: r, blending: T.AdditiveBlending, depthWrite: false });
+    g.add(new T.Mesh(new T.TorusGeometry(2.62, .035, 10, 160), mat(1)));
+    g.add(new T.Mesh(new T.TorusGeometry(2.62, .13, 10, 160), mat(.16)));
+    g.add(new T.Mesh(new T.TorusGeometry(2.9, .012, 8, 160), mat(.5)));
+    g.position.set(x, y, z);
+    const [nx, ny] = pathAt(z - 1);
+    g.lookAt(nx, ny, z - 1);
+    rings.add(g);
+    return g;
+  });
+  scene.add(rings);
+
+  let w = 0, h = 0, ratio = Math.min(devicePixelRatio || 1, 2), wide = true;
+  const drift = { x: 0, y: 0, tx: 0, ty: 0 };
+
+  function resize() {
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    if (!w || !h) return;
+    wide = w / h > 1;
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(w, h, false);
+    renderer.getDrawingBufferSize(u.uRes.value);
+  }
+
+  // state: { mode:'comb'|'tunnel', gate:0..1, step:0..4, time:seconds, dim, level, still }
+  function render(s) {
+    if (!w || !h) return;
+    const tunnel = s.mode === 'tunnel';
+    drift.x = ease(drift.x, s.still ? 0 : drift.tx, .05);
+    drift.y = ease(drift.y, s.still ? 0 : drift.ty, .05);
+    camera.fov = tunnel ? (wide ? 58 : 82) : 35;
+    camera.aspect = w / h;
+    const tan = Math.tan(camera.fov * Math.PI / 360);
+    u.uPx.value = tan * 2 / h;
+    u.uMode.value = tunnel ? 1 : 0;
+    u.uTime.value = s.time;
+    u.uDim.value = wide && (tunnel || s.dim) ? .82 : 0;
+    rings.visible = tunnel;
+    if (tunnel) {
+      const z = FIRST_GATE + 7.2 - s.step * GATE_GAP, [x, y] = pathAt(z), [ax, ay] = pathAt(z - 9);
+      u.uFrom.value = z + 2;
+      u.uInk.value = .5;
+      camera.position.set(x + drift.x * .35, y + drift.y * .25, z);
+      camera.lookAt(ax, ay, z - 9);
+      camera.setViewOffset(w, h, wide ? -w * .23 : 0, wide ? 0 : h * .2, w, h);
+      gates.forEach((g, i) => {
+        const near = Math.max(0, 1 - Math.abs(i - s.step));
+        g.scale.setScalar(1 + near * .04 * Math.sin(s.time * 1.6));
+        g.children[0].material.opacity = .35 + near * .65;
+        g.children[1].material.opacity = .06 + near * .2;
+      });
+    } else {
+      camera.clearViewOffset();
+      const hy = tan * CAM_Z, hx = hy * camera.aspect;
+      // Overlapping threads add up to white, so use less light when a lane is crowded.
+      const crowd = geo.instanceCount / 5 * 2.3 / (.25 / (2 * hy) * h);
+      u.uInk.value = .5 * Math.min(1, 1.9 / crowd);
+      u.uHalf.value.set(hx, hy);
+      u.uGate.value = (s.gate * 2 - 1) * hx;
+      u.uLevel.value.set(hy * s.level, wide ? hy * (s.level * .45) : hy * s.level);
+      u.uAmp.value.set(Math.min(hx * .42, 2.1), wide ? hy * .82 : hy * .36);
+      camera.position.set(drift.x * .22, drift.y * .12, CAM_Z);
+      camera.lookAt(0, 0, 0);
+    }
+    camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+  }
+
+  return {
+    resize, render, isWide: () => wide,
+    point(x, y) { drift.tx = x; drift.ty = y; },
+    // Called when frames run slow: first drop resolution, then thread count.
+    lighten() {
+      if (ratio > 1) { ratio = Math.max(1, ratio - .5); resize(); return true; }
+      if (geo.instanceCount > 100) { geo.instanceCount = Math.max(100, Math.round(geo.instanceCount * .6 / 5) * 5); return true; }
+      return false;
+    },
+  };
+}

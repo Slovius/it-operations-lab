@@ -6,9 +6,23 @@ import json
 from pathlib import Path
 import re
 
-PAGE = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
+ROOT = Path(__file__).parent
+PAGE = (ROOT / "lab.html").read_text(encoding="utf-8")
 DATA = json.loads(re.search(r"^const dataset=(.+);$", PAGE, re.M).group(1))
 RULES = json.loads(re.search(r"^const rules=(.+);$", PAGE, re.M).group(1))
+
+JS = "text/javascript; charset=utf-8"
+FILES = {
+    "/index.html": "text/html; charset=utf-8",
+    "/flow-plan.css": "text/css; charset=utf-8",
+    "/flow-plan.js": JS,
+    "/flow-scene.js": JS,
+    "/workflow-scene.js": JS,
+    "/vendor/three.min.js": JS,
+    "/assets/mona-sans.woff2": "font/woff2",
+    "/assets/threads.jpg": "image/jpeg",
+    "/assets/share.jpg": "image/jpeg",
+}
 
 def suggest(model, lane, index):
     if lane not in DATA or type(index) is not int or not 0 <= index < len(DATA[lane]["rows"]):
@@ -52,10 +66,11 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        path = self.path.split("?")[0]
+        if path in ("/", "/lab.html"):
             self.send(200, PAGE.encode(), "text/html; charset=utf-8")
-        elif self.path == "/workflow-scene.js":
-            self.send(200, Path(__file__).with_name("workflow-scene.js").read_bytes(), "text/javascript; charset=utf-8")
+        elif path in FILES:
+            self.send(200, (ROOT / path[1:]).read_bytes(), FILES[path])
         else:
             self.send_error(404)
 

@@ -5,7 +5,7 @@ const xs=[-3.15,0,3.15], steps=['intake','policy','human'];
 const colors=[0x84a9ff,0x72f6d5,0xca9bff];
 
 try{
- const T=await import('https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js');
+ const T=await import('./vendor/three.min.js');
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.setClearColor(0x000000,0);

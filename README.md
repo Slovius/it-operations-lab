@@ -1,6 +1,23 @@
-# Workflow Lab
+# Flow Plan
 
-[Open the public demo](https://slovius.github.io/it-operations-lab/) · [Open the source](index.html)
+**My Corporate Plan and AI Transition Roadmap**, by Tan Kian Boon (Sky Tan). A plain-English presentation on helping local SMEs and MNCs go digital and put AI to work.
+
+[Open the presentation](https://slovius.github.io/it-operations-lab/) · [Open the technical lab](https://slovius.github.io/it-operations-lab/lab.html)
+
+## Presenting
+
+Press **Present** for full screen, then use the left and right arrow keys (or Page Up and Page Down on a clicker). Press **Esc** to leave. The page also works by scrolling, on phones, and with reduced motion. Without WebGL it shows a still picture in place of the 3D threads.
+
+| File | What it holds |
+|---|---|
+| `index.html`, `flow-plan.css`, `flow-plan.js` | The presentation, its styling and its controls |
+| `flow-scene.js` | The 3D threads (Three.js with a custom GPU shader) |
+| `lab.html`, `workflow-scene.js`, `demo_server.py` | The technical lab and optional local AI runner |
+| `vendor/`, `assets/` | Three.js, the Mona Sans font and images, all served from this site |
+
+To preview locally, run `python -m http.server` and open `http://localhost:8000`.
+
+## Flow Plan Lab
 
 One reusable intake and review pattern: **inspect the record → apply policy → suggest a route → human decides → measure the result**. Switch between supplier invoices, IT support, and customer requests without rebuilding the app.
 
@@ -20,11 +37,11 @@ A practical framework by **Tan Kian Boon (Sky Tan)** for Singapore businesses ad
 4. **Equip the team.** Give staff a simple playbook, an escalation path, and practice on realistic examples before changing live work.
 5. **Measure, then scale.** Compare time, output, errors, and full cost against the baseline. Expand only when the gains hold without lowering quality.
 
-**What an employer gets:** Someone who can turn a business bottleneck into a controlled pilot, bring IT and operations together, train the people doing the work, and show the numbers before asking for a wider rollout. Workflow Lab demonstrates the technique; it does not claim production savings.
+**What an employer gets:** Someone who can turn a business bottleneck into a controlled pilot, bring IT and operations together, train the people doing the work, and show the numbers before asking for a wider rollout. Flow Plan Lab demonstrates the technique; it does not claim production savings.
 
 ## Visual layer
 
-The animated workflow uses a pinned [Three.js](https://threejs.org/) module. It honours reduced-motion settings and falls back to an inline illustration if WebGL or the module is unavailable. The timed trials work in either case.
+The animated workflow uses a bundled copy of [Three.js](https://threejs.org/). It honours reduced-motion settings and falls back to an inline illustration if WebGL or the module is unavailable. The timed trials work in either case.
 
 ## Evaluating a company pilot
 
