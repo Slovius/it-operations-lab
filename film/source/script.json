@@ -1,0 +1,17 @@
+[
+{"id":"open","gap":1.6,"lines":[["Every company is being told the same thing.",0.35],["Use AI.",1.1]]},
+{"id":"seven","gap":0.3,"lines":[["But in Singapore, seven in ten firms have not started.",0.9]]},
+{"id":"why","gap":0.2,"lines":[["Not because they don't care.",0.45],["Because it costs too much.",0.35],["Because nobody in the company knows how.",0.35],["Because smaller firms have no clear plan.",0.35],["And larger firms struggle to connect it to the systems they already have.",0.9]]},
+{"id":"gap","gap":0.3,"lines":[["Fewer than one in four small and medium firms use AI.",0.4],["Among larger firms, it is seven in ten.",0.45],["But using it, and making it work, are two different things.",1.0]]},
+{"id":"fear","gap":0.4,"lines":[["And then, there is the fear.",1.0]]},
+{"id":"m1","gap":0.1,"lines":[["AI will take everyone's job.",0.6],["The truth? Only about six in a hundred firms in Singapore cut staff after adopting it.",0.9]]},
+{"id":"m2","gap":0.1,"lines":[["AI is always right.",0.6],["The truth? It makes mistakes. That is why a person must always approve.",0.9]]},
+{"id":"m3","gap":0.1,"lines":[["AI will leak our secrets.",0.6],["It can, if it is set up badly. Set up well, it can run on your own computers, so your data stays with you.",1.0]]},
+{"id":"turn","gap":0.4,"lines":[["Companies don't need more software.",0.5],["They need someone to lead the change.",1.6]]},
+{"id":"sky","gap":0.6,"lines":[["Hi, I am Sky Tan.",1.0],["I have spent more than ten years keeping company technology running, and making it better.",0.5],["I led the move to Microsoft 365 for about eighty people.",0.5],["And I supported the finance and operations systems for about fifty.",0.8],["I am here to provide you the assurance towards the improvement.",1.0]]},
+{"id":"plan","gap":0.6,"lines":[["It starts with a plan. Twelve months. Five steps.",0.7],["Find the slow spot.",0.8],["Tidy the information.",0.8],["Let AI do the busywork, while people make the decisions.",0.7],["Bring everyone along.",0.8],["Then prove it, and grow.",1.2]]},
+{"id":"built","gap":0.4,"lines":[["I don't just recommend tools.",0.35],["I build them.",0.8],["In-house systems that watch over company computers.",0.4],["Problems are found and fixed from one place, so people get back to work.",0.5],["Weak spots are easier to find, and close.",0.5],["And the AI runs on the company's own machines.",1.0]]},
+{"id":"shield","gap":0.5,"lines":[["Because today, attackers use AI too.",0.7],["So the defence has to be just as smart.",0.7],["AI learns what normal looks like, on every computer.",0.5],["When something acts strangely, it can cut that machine off, before the attack spreads.",0.7],["And if someone copies thousands of customer files at two in the morning, it raises the alarm.",1.1]]},
+{"id":"save","gap":0.5,"lines":[["Done right, the savings are real.",0.7],["One Singapore company now saves eight hundred and fifty hours of staff time, every month.",0.6],["With a two hundred and fifty-seven percent return, in the first year.",0.7],["And worldwide, for companies that use AI widely in security, a data breach costs nearly two million US dollars less, on average.",1.2]]},
+{"id":"end","gap":0.6,"lines":[["Start small. Prove it. Then grow.",1.0],["Flow Plan. A corporate plan, and AI transition roadmap.",1.3],["For your consideration.",5.0]]}
+]

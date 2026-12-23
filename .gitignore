@@ -1,0 +1,4 @@
+film/source/three/
+film/source/*.wav
+film/source/*.onnx
+film/source/*.bin
